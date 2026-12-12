@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- A redirect, not a page. GitHub Pages cannot issue a real 301, so this
+       does the next best thing: the canonical tag tells search engines that
+       people.html is the actual page, and the refresh moves visitors there.
+       Google treats a 0-second meta refresh as a permanent redirect. The
+       script runs first where JavaScript is on, and uses replace() so the
+       Back button returns to wherever the visitor came from, not to here. -->
+  <title>People · Cassotta Lab</title>
+  <link rel="canonical" href="https://cassottalab.com/people.html">
+  <meta http-equiv="refresh" content="0; url=people.html">
+  <script>location.replace("/people.html");</script>
+</head>
+<body>
+  <p>Redirecting to <a href="people.html">People</a>.</p>
+</body>
+</html>
