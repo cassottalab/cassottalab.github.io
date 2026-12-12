@@ -103,7 +103,72 @@
           <p class="interests"><span class="k">Interests</span>Early-life immune development; antigen-specific T cell responses.</p>
           <p class="email"><a href="mailto:baohui.zhu@ki.se">baohui.zhu@ki.se</a></p>
         </div>
+        <!-- The open position sits inside .members rather than in a band of its
+             own so it takes the same column width as the people beside it and
+             reads as the next card in the row, not as an advert bolted on. If a
+             fourth member joins, this card moves down a row with them and needs
+             no layout change. -->
+        <div class="member open reveal">
+          <div class="portrait">
+            <!-- A locked character slot, borrowed from a game roster: selection
+                 brackets, an unfilled silhouette, a question mark where the face
+                 would be. Drawn rather than photographed because it has to sit
+                 in a row of real portraits without pretending to be one, and
+                 because currentColor lets it follow the light and dark themes
+                 the way the rest of the site's inline SVG does. -->
+            <svg class="you" viewBox="0 0 200 200" role="img" aria-label="An empty slot waiting for a new lab member">
+              <g fill="none" stroke="var(--hot)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+                <path d="M14 38 V14 H38"/><path d="M162 14 H186 V38"/>
+                <path d="M186 162 V186 H162"/><path d="M38 186 H14 V162"/>
+              </g>
+              <g fill="currentColor" opacity=".16">
+                <circle cx="100" cy="76" r="30"/>
+                <path d="M54 152 a46 46 0 0 1 92 0 Z"/>
+              </g>
+              <text x="100" y="76" text-anchor="middle" dominant-baseline="central"
+                    font-family="var(--serif)" font-size="40" font-weight="600"
+                    fill="var(--hot)" opacity=".75">?</text>
+            </svg>
+          </div>
+          <h3><a href="join.html">Fancy joining us?</a></h3>
+          <!-- No .timeline here, unlike the member cards beside it. With the
+               role line and the "Who" label gone there was one entry left, and a
+               one-item timeline renders as a lone marker trailing a stub of the
+               vertical rule - a list that looks like it lost its other rows.
+               Plain paragraphs say the same thing without that. -->
+          <p class="interests">Are you curious about how human T cells pick their targets, and willing to work at the cell culture hood to find out?</p>
+          <p class="interests"><span class="k">Get in touch</span>Write to Antonino with your CV and what drives you in research.</p>
+          <p class="email"><a href="mailto:antonino.cassotta@ki.se">antonino.cassotta@ki.se</a></p>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <h2>Lab alumni</h2>
+      </div>
+      <!-- Initials stand in until there are photographs. The alternative - an
+           <img> with an onerror fallback, as the member cards use - would fetch
+           two files that are not there on every single page load and log two
+           404s for every visitor. To add a portrait, replace the initials with
+           <img src="images/NAME.jpg" alt=""> inside the same .avatar span; the
+           CSS crops and rounds it already. -->
+      <ul class="list with-avatars reveal">
+        <li>
+          <span class="avatar" aria-hidden="true">LR</span>
+          <span class="title">Lidia Revuelta Trallero</span>
+          <span class="date">Jun&ndash;Aug 2026</span>
+          <span class="meta">Visiting undergraduate student &middot; BSc Biotechnology, University of Zaragoza, Spain &middot; Erasmus+ traineeship</span>
+        </li>
+        <li>
+          <span class="avatar" aria-hidden="true">AK</span>
+          <span class="title">Antonia Kagermeier</span>
+          <span class="date">Sep&ndash;Oct 2026</span>
+          <span class="meta">Visiting master's student &middot; MSc Immunobiology, University of Bonn, Germany &middot; Erasmus+ research internship</span>
+        </li>
+      </ul>
     </div>
   </section>
 </main>

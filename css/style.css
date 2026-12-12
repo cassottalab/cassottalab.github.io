@@ -112,26 +112,41 @@ p { margin: 0 0 1em; }
 /* On a phone the lockup has to give way to the menu button: the tagline goes
    first, then the institute drops to its own line, since the full title plus
    the tagline needs roughly 400px of width that simply is not there. */
+/* Phones. These sizes are the desktop lockup's phone counterpart, enlarged by
+   30% over what they were. At this scale "Karolinska Institutet" no longer fits
+   beside the mark on one line and wraps to two, which is why the bar is 140px
+   rather than the 108px it needed before - the height has to follow the lockup
+   or the two institute lines are clipped. */
 @media (max-width: 720px) {
-  .site-header .wrap { height: 108px; }
-  .nav { top: 108px; }
+  .site-header .wrap { height: 140px; }
+  .nav { top: 140px; }
   .brand { gap: 14px; }
-  .brand-mark { width: 83px; height: 83px; }
-  .brand-name { font-size: 1.28rem; }
-  .brand-at { display: block; font-size: .88rem; white-space: normal; }
+  .brand-mark { width: 108px; height: 108px; }
+  .brand-name { font-size: 1.66rem; }
+  .brand-at { display: block; font-size: 1.14rem; white-space: normal; }
   .brand-at [aria-hidden] { display: none; }
   .brand-sub { display: none; }
 }
-/* Small phones (320-360px). The lockup is nowrap by design, so it cannot give
-   way on its own: at 320px the mark plus the title plus the 85px "Menu" button
-   came to more than the content width and pushed the button off the right edge,
-   taking the whole page into sideways scroll. Trimming the mark and the title
-   here buys back the ~35px needed. The word on the button stays - it is the
-   narrow screens that most need to be told what the glyph is. */
+/* Narrow phones. The lockup is nowrap by design, so it cannot give way on its
+   own: the mark plus the title plus the fixed-width "Menu" button must fit the
+   content width or the button is pushed off the right edge and the whole page
+   scrolls sideways. That budget is what these two steps spend. */
 @media (max-width: 400px) {
-  .brand-mark { width: 60px; height: 60px; }
-  .brand-name { font-size: 1.12rem; }
-  .brand-at { font-size: .8rem; }
+  .brand-mark { width: 78px; height: 78px; }
+  .brand-name { font-size: 1.46rem; }
+  .brand-at { font-size: 1.04rem; }
+}
+/* 320-360px, where the full 30% is simply not available: at 320px a 78px mark
+   overflowed by 38px. These values land at exactly 320px with nothing spare, so
+   treat them as a measured ceiling, not a preference - raising .brand-name even
+   to 1.24rem puts the page back into sideways scroll. Re-measure at 320px if
+   the menu button's width ever changes. */
+@media (max-width: 360px) {
+  .site-header .wrap { height: 116px; }
+  .nav { top: 116px; }
+  .brand-mark { width: 64px; height: 64px; }
+  .brand-name { font-size: 1.18rem; }
+  .brand-at { font-size: .86rem; }
 }
 
 /* ---------- Buttons ---------- */
@@ -264,7 +279,30 @@ figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .8rem; }
 /* Who is on a collaborative grant; lab members are set in full ink. */
 .list .people { font-size: .88rem; }
 .list .people strong { color: var(--ink); font-weight: 600; }
-@media (max-width: 600px) { .list li { grid-template-columns: 1fr; } .list .date { grid-row: auto; grid-column: 1; } }
+/* Rows with a round portrait slot before the name. The extra column is scoped
+   to .with-avatars so the funding and publication lists, which share .list,
+   keep their own two-column layout untouched. The avatar sits in row 1 only and
+   aligns to its top: the cells below it in column 1 stay empty, which puts the
+   portrait at the top-left of the text block without having to span a row count
+   that changes with how long the meta line wraps. */
+.list.with-avatars li { grid-template-columns: auto 1fr auto; column-gap: 16px; }
+.list.with-avatars .title,
+.list.with-avatars .meta { grid-column: 2; }
+.list.with-avatars .date { grid-column: 3; }
+.list .avatar {
+  grid-row: 1; grid-column: 1; align-self: start;
+  width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  background: var(--surface-2); border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font: 500 .82rem var(--mono); letter-spacing: .04em; color: var(--ink-2);
+}
+.list .avatar img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) {
+  .list li { grid-template-columns: 1fr; }
+  .list .date { grid-row: auto; grid-column: 1; }
+  .list.with-avatars li { grid-template-columns: auto 1fr; }
+  .list.with-avatars .date { grid-row: auto; grid-column: 2; }
+}
 
 .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
 .timeline li { padding: 0 0 18px 22px; position: relative; }
@@ -348,6 +386,17 @@ details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; ma
 .member .interests { margin-top: 14px; font-size: .94rem; line-height: 1.5; }
 .member .interests .k { color: var(--hot); }
 .member .email { margin-top: 14px; font-size: .94rem; }
+/* The open-position card. A dashed frame with no fill, so it reads as a vacancy
+   rather than as a member whose photograph failed to load - which is exactly
+   what a solid .portrait frame around a .placeholder does look like. It is an
+   ordinary card in the same grid, so it tracks the members' column width and
+   needs no sizing of its own. */
+.member.open .portrait { border-style: dashed; border-width: 1.5px; background: none; }
+.member.open .you { width: 76%; height: auto; color: var(--ink-2); }
+/* The font-family is set here rather than on the <text> element: var() does
+   work in SVG presentation attributes, but a stylesheet rule beats one, so
+   keeping it here is what actually decides the glyph. */
+.member.open .you text { font-family: var(--serif); }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
