@@ -29,6 +29,10 @@
         <a class="btn" href="index.html">Go to the homepage</a>
         <a class="btn ghost" href="research.html">Our research →</a>
       </div>
+      <p class="muted" id="auto" hidden style="margin-top:1.4rem; font-size:.95rem">
+        <span aria-live="polite">Taking you to the homepage in <span id="auto-n">10</span> seconds.</span>
+        <button type="button" id="auto-stop" class="linklike">Stay on this page</button>
+      </p>
     </div>
   </header>
 
@@ -49,6 +53,46 @@
   </section>
 </main>
 <script src="js/main.js"></script>
+<script>
+/* Send the visitor home after 10 seconds, but only if they do nothing.
+   Three deliberate choices here:
+   - the countdown is shown and can be stopped, because a timed jump the
+     visitor cannot cancel fails WCAG 2.2.1 and strands anyone still reading;
+   - any sign of attention (scrolling, a key, a pointer on the page) cancels
+     it, so a slow reader is never interrupted mid-sentence;
+   - location.replace, not href: href would leave the 404 in history, so
+     pressing Back would land here and bounce the visitor home again.
+   Without JavaScript nothing happens at all, which is why the links below
+   stay the real way out of this page. */
+(function () {
+  var SECONDS = 10;
+  var box = document.getElementById("auto");
+  var num = document.getElementById("auto-n");
+  var stop = document.getElementById("auto-stop");
+  if (!box || !num || !stop) return;
+
+  box.hidden = false;
+  var left = SECONDS;
+  var timer = setInterval(function () {
+    left -= 1;
+    if (left <= 0) { clearInterval(timer); location.replace("/"); return; }
+    num.textContent = left;
+  }, 1000);
+
+  function cancel() {
+    clearInterval(timer);
+    box.textContent = "";
+    box.hidden = true;
+    removeEventListener("scroll", cancel);
+    removeEventListener("keydown", cancel);
+    removeEventListener("pointerdown", cancel);
+  }
+  stop.addEventListener("click", cancel);
+  addEventListener("scroll", cancel, { passive: true });
+  addEventListener("keydown", cancel);
+  addEventListener("pointerdown", cancel);
+})();
+</script>
 <script data-goatcounter="https://cassottalab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
