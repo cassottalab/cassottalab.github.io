@@ -94,7 +94,7 @@ p { margin: 0 0 1em; }
   display: none; align-items: center; gap: 8px;
   background: none; border: 1px solid var(--line); border-radius: 10px;
   padding: 8px 12px; color: var(--ink); cursor: pointer;
-  font: 500 .9rem var(--sans); line-height: 1;
+  font: 500 .99rem var(--sans); line-height: 1;
 }
 .menu-btn:hover { background: var(--surface-2); }
 /* The menu collapses at 1080, not the usual 860: the enlarged lockup takes
@@ -138,15 +138,17 @@ p { margin: 0 0 1em; }
 }
 /* 320-360px, where the full 30% is simply not available: at 320px a 78px mark
    overflowed by 38px. These values land at exactly 320px with nothing spare, so
-   treat them as a measured ceiling, not a preference - raising .brand-name even
-   to 1.24rem puts the page back into sideways scroll. Re-measure at 320px if
-   the menu button's width ever changes. */
+   treat them as a measured ceiling, not a preference - a tenth of a rem on
+   .brand-name puts the page back into sideways scroll. The title was trimmed
+   again when the menu button's font grew 10%: the button and the lockup share
+   one fixed width here, so whatever one gains the other pays for. Re-measure at
+   320px if either changes. */
 @media (max-width: 360px) {
   .site-header .wrap { height: 116px; }
   .nav { top: 116px; }
   .brand-mark { width: 64px; height: 64px; }
-  .brand-name { font-size: 1.18rem; }
-  .brand-at { font-size: .86rem; }
+  .brand-name { font-size: 1.12rem; }
+  .brand-at { font-size: .84rem; }
 }
 
 /* ---------- Buttons ---------- */
