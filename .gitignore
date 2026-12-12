@@ -1,0 +1,10 @@
+# Local-only files: not part of the public website
+.claude/
+tools/
+favicon-preview.html
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

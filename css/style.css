@@ -1,0 +1,397 @@
+/* =========================================================
+   Cassotta Lab — site styles
+   Edit colours in :root; everything else follows.
+   ========================================================= */
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #e8eeec;
+  --ink: #10201f;
+  --ink-2: #4a5c5a;
+  --line: #d3ddda;
+  --accent: #0e3b3e;        /* petrol */
+  --accent-ink: #ffffff;
+  --hot: #c2663a;           /* copper — the "handful" of clones */
+  --hot-soft: #f7e4d8;
+  --radius: 14px;
+  --maxw: 1120px;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1414; --surface: #111d1d; --surface-2: #172726; --ink: #eaf2f0; --ink-2: #9fb3b0;
+    --line: #233534; --accent: #7fd4cf; --accent-ink: #0a1414; --hot: #e9915f; --hot-soft: #331f16;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1414; --surface: #111d1d; --surface-2: #172726; --ink: #eaf2f0; --ink-2: #9fb3b0;
+  --line: #233534; --accent: #7fd4cf; --accent-ink: #0a1414; --hot: #e9915f; --hot-soft: #331f16;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--hot); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.3rem, 5.5vw, 4.2rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+.eyebrow {
+  font: 600 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--hot); margin-bottom: 1rem; display: block;
+}
+.lead { font-size: 1.2rem; color: var(--ink-2); max-width: 46rem; }
+.muted { color: var(--ink-2); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+}
+/* The header height is echoed by .nav's `top` in the mobile block below, which
+   is what drops the menu flush under the bar - change the two together. */
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 160px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark { width: 133px; height: 133px; flex: none; }
+.brand-text { display: block; }
+/* nowrap on all three: .wrap caps content at 1072px whatever the screen, and
+   a 148px mark plus the full nav leaves the lockup barely enough room. Without
+   this it wraps the title onto two lines long before it runs out of space. */
+.brand-name {
+  display: block; font-family: var(--serif); font-size: 1.78rem; font-weight: 600;
+  line-height: 1.15; letter-spacing: .01em; white-space: nowrap;
+}
+/* The rule is decoration between two names, so the character is hidden from
+   screen readers - otherwise it is read out as "vertical line" mid-title. */
+.brand-at {
+  font-family: var(--sans); font-size: 1.05rem; font-weight: 500;
+  letter-spacing: .01em; color: var(--ink-2); white-space: nowrap;
+}
+.brand-sub { display: block; margin-top: 7px; font-size: 1rem; font-style: italic; color: var(--ink-2); letter-spacing: .01em; white-space: nowrap; }
+.nav { display: flex; gap: 4px; }
+.nav a {
+  text-decoration: none; color: var(--ink-2); font-size: .93rem; font-weight: 500;
+  padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+}
+.nav a:hover { color: var(--ink); background: var(--surface-2); }
+.nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+/* The glyph is hidden from screen readers in the markup and the word beside it
+   is not announced either, because aria-label wins over the content - that
+   label is deliberately "Open menu" so it still says what the button does. */
+.menu-btn {
+  display: none; align-items: center; gap: 8px;
+  background: none; border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 12px; color: var(--ink); cursor: pointer;
+  font: 500 .9rem var(--sans); line-height: 1;
+}
+.menu-btn:hover { background: var(--surface-2); }
+/* The menu collapses at 1080, not the usual 860: the enlarged lockup takes
+   roughly half the content width, so the seven links run out of room while
+   the screen still looks like a desktop. */
+@media (max-width: 1080px) {
+  .menu-btn { display: inline-flex; }
+  .nav {
+    display: none; position: absolute; top: 160px; left: 0; right: 0; flex-direction: column;
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 16px;
+  }
+  .nav.open { display: flex; }
+  .nav a { border-radius: 10px; padding: 12px; }
+}
+/* On a phone the lockup has to give way to the menu button: the tagline goes
+   first, then the institute drops to its own line, since the full title plus
+   the tagline needs roughly 400px of width that simply is not there. */
+@media (max-width: 720px) {
+  .site-header .wrap { height: 108px; }
+  .nav { top: 108px; }
+  .brand { gap: 14px; }
+  .brand-mark { width: 83px; height: 83px; }
+  .brand-name { font-size: 1.28rem; }
+  .brand-at { display: block; font-size: .88rem; white-space: normal; }
+  .brand-at [aria-hidden] { display: none; }
+  .brand-sub { display: none; }
+}
+/* Small phones (320-360px). The lockup is nowrap by design, so it cannot give
+   way on its own: at 320px the mark plus the title plus the 85px "Menu" button
+   came to more than the content width and pushed the button off the right edge,
+   taking the whole page into sideways scroll. Trimming the mark and the title
+   here buys back the ~35px needed. The word on the button stays - it is the
+   narrow screens that most need to be told what the glyph is. */
+@media (max-width: 400px) {
+  .brand-mark { width: 60px; height: 60px; }
+  .brand-name { font-size: 1.12rem; }
+  .brand-at { font-size: .8rem; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  font-weight: 600; font-size: .95rem; padding: 12px 20px; border-radius: 999px;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  transition: transform .15s ease;
+}
+.btn:hover { color: var(--accent-ink); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { color: var(--accent); background: var(--surface-2); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.8rem; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 96px 0 88px; border-bottom: 1px solid var(--line); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero h1 { max-width: 15ch; }
+.hero h1 em { font-style: italic; color: var(--hot); }
+.hero-meta { margin-top: 2rem; font-size: .92rem; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.hero-meta strong { color: var(--ink); font-weight: 600; }
+.hero-legend { margin-top: 2.4rem; font-size: .8rem; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--line); }
+.dot.hot { background: var(--hot); }
+
+/* ---------- Page header (inner pages) ---------- */
+.page-head { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+.page-head h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+
+/* ---------- Sections ---------- */
+section { padding: 80px 0; }
+section + section { border-top: 1px solid var(--line); }
+.section-intro { max-width: 44rem; margin-bottom: 2.6rem; }
+.alt { background: var(--surface-2); }
+
+/* Pipeline steps */
+/* Five steps, mirroring the five numbered sections of research.html - keep the
+   two in step if either gains a stage. The column counts are chosen so a row is
+   never left with a single orphan card: 5, then 3+2, then 2+2+1, then one each.
+   .wrap caps content at 1072px whatever the screen, so five columns are 200px
+   wide on any desktop; that is the width the card text has to live in. */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+@media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .steps { grid-template-columns: 1fr; } }
+.step {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; position: relative;
+}
+.step .num { font: 600 .74rem/1 var(--mono); letter-spacing: .1em; color: var(--hot); text-transform: uppercase; }
+.step h3 { margin: .7rem 0 .4rem; }
+.step p { font-size: .95rem; color: var(--ink-2); margin: 0; }
+/* display:block is load-bearing, not tidying: an <svg> is inline by default,
+   so without it the graphic shared a line box with the .num label - "01 ·"
+   sat beside the dots and "Repertoire" wrapped underneath - and margin-bottom
+   on an inline box does nothing vertically. As a block it gets its own line
+   and the gap below actually applies. One rule covers all four steps. */
+.step-viz { display: block; height: 54px; margin-bottom: 22px; }
+
+/* Mission quote */
+.mission { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.3; max-width: 34ch; margin: 0; }
+.mission::before { content: "“"; color: var(--hot); }
+.mission::after { content: "”"; color: var(--hot); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+/* Use on a group of four cards so they sit 2 x 2 instead of 3 + 1. */
+.cards.pairs { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+/* Use on a group of five or six cards so they sit three to a row. */
+.cards.triples { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+.card .tag { font: 600 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.card h3 { margin: .6rem 0 .5rem; }
+.card p { color: var(--ink-2); font-size: .96rem; }
+.card .when { margin-top: auto; font: 500 .85rem var(--mono); color: var(--accent); }
+
+/* Two-column text + figure */
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.split.flip > :first-child { order: 2; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 32px; } .split.flip > :first-child { order: 0; } }
+figure { margin: 0; }
+figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .8rem; }
+.figure-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
+}
+/* A box holding a real figure sizes to the image instead. Figures are published
+   on white, so the box keeps a light panel even in dark mode. */
+.figure-box.has-img { aspect-ratio: auto; padding: 16px; background: #fff; }
+/* A drawn schematic sets its own height from its viewBox rather than sitting
+   in a 4:3 box, which would leave a wide diagram swimming in empty space. */
+.figure-box.has-svg { aspect-ratio: auto; padding: 18px 16px; }
+.figure-box.has-svg svg { display: block; width: 100%; height: auto; }
+/* The schematics are drawn on an 880-unit canvas. On a phone that scales to
+   about 0.36, which drops their smallest labels under 4px - legible to nobody.
+   So below the breakpoint they keep a readable width and the box scrolls
+   sideways instead, which is the one place on the site where that is the
+   lesser evil. Raise the min-width and the type grows, at the cost of more
+   scrolling; the figures are built to be read left to right, so it reads in
+   the right order either way. */
+@media (max-width: 700px) {
+  .figure-box.has-svg { overflow-x: auto; }
+  .figure-box.has-svg svg { min-width: 660px; }
+}
+/* Never render a figure above its own resolution: stretching a journal panel
+   to fill the column is what makes it look soft. The files are cut from the
+   papers' PDFs at twice their display size, so the width attribute on each
+   <img> - not the file's own pixel width - is the intended display width, and
+   the browser downsamples into it. That only works while width is left unset
+   here, so the attribute governs; set the attribute to half the file's width.
+   height:auto then keeps the ratio and max-width:100% shrinks it on phones. */
+.figure-box.has-img img { max-width: 100%; height: auto; border-radius: 4px; }
+.figure-wide { max-width: 900px; margin: 0 auto; }
+.placeholder { color: var(--ink-2); font-size: .85rem; text-align: center; padding: 24px; border: 1.5px dashed var(--line); border-radius: var(--radius); }
+
+/* Epitope sequence */
+.seq { display: flex; flex-wrap: wrap; gap: 4px; font: 500 1rem var(--mono); align-items: center; margin: 1.2rem 0; }
+.seq span { width: 30px; height: 36px; display: grid; place-items: center; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+.seq span.core { background: var(--hot); color: #fff; border-color: var(--hot); }
+.seq .pos { background: none; border: 0; width: auto; padding: 0 6px; color: var(--ink-2); font-size: .8rem; }
+
+/* Lists: funding, timeline */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; }
+.list li:first-child { border-top: 1px solid var(--line); }
+.list .title { font-weight: 600; }
+.list .meta { color: var(--ink-2); font-size: .92rem; grid-column: 1; }
+.list .date { font: 500 .85rem var(--mono); color: var(--accent); white-space: nowrap; grid-row: 1; grid-column: 2; }
+/* Who is on a collaborative grant; lab members are set in full ink. */
+.list .people { font-size: .88rem; }
+.list .people strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 600px) { .list li { grid-template-columns: 1fr; } .list .date { grid-row: auto; grid-column: 1; } }
+
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.timeline li { padding: 0 0 18px 22px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.timeline li:first-child::before { background: var(--hot); border-color: var(--hot); }
+.timeline .yr { font: 500 .82rem var(--mono); color: var(--accent); display: block; }
+
+details.summary { grid-column: 1 / -1; margin-top: 6px; }
+details.summary summary { cursor: pointer; font-size: .88rem; font-weight: 600; color: var(--accent); list-style: none; }
+details.summary summary::-webkit-details-marker { display: none; }
+details.summary summary::before { content: "+ "; }
+details.summary[open] summary::before { content: "− "; }
+details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; margin: .8rem 0 0; }
+.cite { font-size: .9rem; color: var(--ink-2); }
+
+/* Publications */
+.pub-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 28px; }
+.chip { font: 500 .88rem var(--sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.search { flex: 1 1 220px; font: inherit; font-size: .92rem; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.pub-year { font: 600 1.1rem var(--serif); color: var(--ink-2); margin: 32px 0 6px; }
+.pub { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pub-title { font-weight: 600; color: var(--ink); text-decoration: none; display: block; }
+.pub-title:hover { color: var(--accent); }
+.pub-authors { font-size: .9rem; color: var(--ink-2); margin: 4px 0; }
+.pub-authors b { color: var(--ink); font-weight: 600; }
+.pub-journal { font-size: .88rem; font-style: italic; color: var(--ink-2); }
+.pub-note { font-size: .8rem; color: var(--ink-2); opacity: .8; margin-top: 3px; }
+.badge { font: 600 .68rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: var(--hot-soft); color: var(--hot); margin-left: 8px; font-style: normal; vertical-align: 1px; }
+.badge.grey { background: var(--surface-2); color: var(--ink-2); }
+.chip-n { opacity: .55; font-variant-numeric: tabular-nums; margin-left: 2px; }
+.chip[aria-pressed="true"] .chip-n { opacity: .75; }
+.toggle { display: inline-flex; align-items: center; gap: 7px; font-size: .88rem; color: var(--ink-2); cursor: pointer; }
+.toggle input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+/* People */
+.pi { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+@media (max-width: 800px) { .pi { grid-template-columns: 1fr; } }
+.portrait { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+/* Absolute inset, not height:100%: a percentage height against a box sized by
+   aspect-ratio stays indefinite, so the image would keep its own aspect and be
+   clipped rather than cropped — and object-position would do nothing.
+   Set --focus on an individual <img> to say which part of the photo to keep,
+   e.g. style="--focus: 50% 90%" when the face sits low in the frame. */
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+.socials a { font-size: .85rem; text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+.socials a:hover { border-color: var(--accent); color: var(--accent); }
+/* Cards are sized by the track, so the portrait only grows if the column does.
+   The max-width is what does that: at the full 1072px content width the old
+   250px minimum gave four tracks of 251px for three people - a card-sized hole
+   in the row - whereas capping the grid at 875px gives exactly three tracks of
+   277px, which is the 251px card plus 10%. A fourth member wraps to a second
+   row at the same size rather than shrinking the first three. */
+.members {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(277px, 1fr));
+  gap: 18px 22px; align-items: start; max-width: 875px;
+}
+.member .portrait { aspect-ratio: 1; margin-bottom: 12px; }
+.member h3 { font-size: 1.32rem; margin: 0; }
+/* The name links to the person's KI profile: a faint underline marks it as a
+   link without competing with the heading. */
+.member h3 a {
+  color: inherit; text-decoration: underline;
+  text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.member h3 a:hover, .member h3 a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+.member p { font-size: .99rem; color: var(--ink-2); margin: 2px 0 0; }
+/* Short CV under each member: the PI's timeline at card scale. The first entry
+   is the current role and keeps the filled dot; training sits on open dots. */
+.cv { margin-top: 12px; }
+.cv li { font-size: .94rem; line-height: 1.45; color: var(--ink-2); padding: 0 0 13px 17px; }
+.cv li:last-child { padding-bottom: 0; }
+.cv li::before { left: -6px; top: 5px; width: 10px; height: 10px; background: var(--surface-2); }
+.cv li.role { color: var(--ink); font-weight: 500; }
+.member .k {
+  display: block; margin-bottom: 1px;
+  font: 500 .85rem/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--accent);
+}
+.member .interests { margin-top: 14px; font-size: .94rem; line-height: 1.5; }
+.member .interests .k { color: var(--hot); }
+.member .email { margin-top: 14px; font-size: .94rem; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+address { font-style: normal; }
+
+/* Map embed. An iframe has no intrinsic size, so without an aspect ratio here
+   it would collapse to the HTML default of 150px tall. */
+.map {
+  aspect-ratio: 16 / 9; max-width: 900px; margin: 26px 0 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.map iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 700px) { .map { aspect-ratio: 4 / 3; } }
+
+/* Photographs of the building, two up on wide screens. A fixed aspect keeps
+   the pair level even when the source photos are framed differently. */
+.photo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 22px; margin-top: 30px; }
+.photo-row figure { margin: 0; }
+/* height:auto is required, not tidying: the width/height attributes on the
+   <img> are presentational hints, so leaving height unset lets the attribute
+   win and the aspect-ratio below is ignored. 3/2 matches the photos as they
+   are, so nothing is cropped today, and a replacement framed differently is
+   still cropped to match rather than throwing the pair out of line. */
+.photo-row img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.photo-row .placeholder { aspect-ratio: 3 / 2; display: grid; place-items: center; }
+/* Photographer credit: required by the image licence, so it has to be legible,
+   but it should not compete with the caption it follows. */
+.credit { display: block; margin-top: 2px; font-size: .78rem; opacity: .75; }
+
+/* CTA band */
+.cta { background: var(--accent); color: var(--accent-ink); border-radius: calc(var(--radius) * 1.5); padding: 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.cta h2 { margin: 0; color: inherit; }
+.cta .btn { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+@media (max-width: 600px) { .cta { padding: 32px 24px; } }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: .88rem; color: var(--ink-2); margin-top: 40px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+.site-footer a { color: var(--ink-2); }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }

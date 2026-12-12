@@ -1,0 +1,109 @@
+Figures used on research.html
+=============================
+
+All are panels cropped from open-access papers published under Creative
+Commons Attribution 4.0 (CC BY 4.0), which permits reuse with attribution.
+Each is credited in the caption on the page.
+
+Not every figure on research.html is a crop. The schematics are inline SVG
+written for this site and have no source file here: the four-stage clonal
+analysis (section 01), the two-phase therapy figure (section 04), and the
+immunopeptidomics pipeline (section 03). The last of those follows the layout
+of one of AC's own talk slides but was redrawn rather than placed, because the
+slide uses licensed illustration assets and a white panel that would not
+survive dark mode. Its peptide-length histogram reproduces the SHAPE of the
+published class I and class II distributions, not their counts, which is why
+that y axis carries no numbers - do not add any without going back to the
+underlying data.
+
+Every crop is cut at TWICE its display size, so the browser downsamples into
+the space it occupies and the figure stays sharp on high-density screens. The
+width attribute on each <img> in research.html is therefore half the file's
+pixel width, and css/style.css deliberately leaves `width` unset on
+.figure-box.has-img img so that attribute governs. If you replace a file,
+keep that relationship or the figure will render soft again.
+
+crop-repertoire.jpg          1518x435, shown at 759x218
+  Panel D of Figure 1 from:
+  Cassotta A, Paparoditis P, Geiger R, et al.
+  "Deciphering and predicting CD4+ T cell immunodominance of influenza
+  virus hemagglutinin." J Exp Med 217(10), 2020.
+  doi:10.1084/jem.20200206 - PMC7537397 - CC BY 4.0
+  Cut from jem2020-fig1.jpg at x=0 y=680 w=1984 h=568.
+
+crop-fig3ab.jpg              1484x594, shown at 742x297
+  Panels A and B of Figure 3, uncropped, from the Science 2021 paper below.
+  Rendered from page 4 of the PDF at 4500px wide, then cut at
+  x=1620 y=360 w=2660 h=1065.
+
+crop-epitope.jpg             520x576, shown at 260x288
+  The left-hand HLA-DR block of panel F, same figure and paper.
+  Page 4 at 4500px wide, cut at x=1650 y=2940 w=912 h=1010.
+  The right edge cannot be cut clean. In the published layout the P22/P31/
+  P32/P33 legend of this block and the row labels of the next one occupy the
+  same band of x, at different heights, so any vertical cut either clips the
+  legend or admits two part-letters of the neighbour. The legend matters, so
+  the part-letters stay. Do not narrow this crop to remove them.
+
+crop-overlap.jpg             1114x425, shown at 557x212
+  First row of panel C of Figure 1 (the three P33 Spike scatter plots),
+  from the Science 2021 paper below.
+  Page 2 rendered at 9000px wide (-Width 7200), cut at
+  x=3372 y=3110 w=3070 h=1170. Being vector, this panel can be re-cut at
+  any display size straight from that render, with no resampling and no
+  loss - which is how it was resized twice while being placed on the page.
+
+crop-clones.jpg  (no longer used on the site; superseded by crop-fig3ab.jpg)
+  Panel B of Figure 3 from:
+  Low JS, Vaqueirinho D, Mele F, et al. (Sallusto F*, Cassotta A*)
+  "Clonal analysis of immunodominance and cross-reactivity of the CD4
+  T cell response to SARS-CoV-2." Science 372(6548):1336-1341, 2021.
+  doi:10.1126/science.abg8985 - PMC8168615 - CC BY 4.0
+
+
+Where the pixels come from
+--------------------------
+These were taken from the publishers' own PDFs, which Antonino holds, not
+from the web versions on PMC. The two papers needed different treatment:
+
+  J Exp Med 2020   The figures are embedded raster images. They were lifted
+                   out byte-for-byte, so jem2020-fig1.jpg here IS the
+                   publisher's file: 1984x2056, against 759x787 from PMC.
+
+  Science 2021     The figures are vector artwork, with no raster to lift.
+                   Pages were rasterised instead, at a width chosen so the
+                   wanted panel ends up with enough pixels. Being vector,
+                   they can be re-rendered larger at any time - there is no
+                   ceiling, unlike the JEM figures.
+
+Three scripts in tools/ reproduce all of this, and need nothing installed:
+
+  pdf-extract-images.py   Pulls embedded images out of a PDF using only the
+                          Python standard library. DCTDecode streams are
+                          complete JPEGs and are written straight out.
+                            python -I tools\pdf-extract-images.py paper.pdf out\
+
+  pdf-render-page.ps1     Rasterises one PDF page at an arbitrary width,
+                          using the PDF renderer built into Windows
+                          (Windows.Data.Pdf). Note that Windows applies the
+                          display scaling factor, so -Width 3600 produced
+                          4500px here; check the reported size.
+                            tools\pdf-render-page.ps1 -Pdf paper.pdf -Page 4 `
+                              -Width 3600 -Out page4.png
+
+  crop-image.ps1          Cuts a rectangle and optionally resizes it.
+                            tools\crop-image.ps1 -In page4.png -X 1620 -Y 360 `
+                              -W 2660 -H 1065 -ResizeWidth 1484 -Out panel.jpg
+
+The PDFs themselves are not in this repository. They were read from
+"GRP_Cassotta_lab - Literature\Human T cells\".
+
+The remaining source files (jem2020-fig2.jpg, science2021-fig1.jpg,
+science2021-fig2.jpg, science2021-fig3.jpg) are still the lower-resolution
+PMC copies, kept only for reference. Re-cut any new panel from the PDFs
+rather than from those.
+
+Other open-access CC BY papers from the lab, if you want more figures:
+  Science 2022  doi:10.1126/science.abq2679   PMC9348755
+  J Clin Invest 2025  doi:10.1172/JCI183776   PMC11735102
+  J Exp Med 2026  doi:10.1084/jem.20242474    PMC12524113

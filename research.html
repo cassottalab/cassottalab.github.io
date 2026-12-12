@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Cassotta Lab</title>
+  <meta name="description" content="How the Cassotta Lab maps human T cell clones targeting tumor and self-antigens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Research</span>
+      <h1>Mapping the human T cell repertoire, clone by clone</h1>
+      <p class="lead">We map human T cell clones targeting tumor and self-antigens to elucidate the rules governing immunodominance, immunological memory, and immune tolerance across different human disease contexts, including cancer. Detailed analysis of patients' T cell repertoires lets us identify therapeutically relevant T cell receptors (TCRs) and epitopes, and leverage them to design new therapeutic approaches.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="reveal section-intro">
+        <span class="eyebrow">01 · Repertoire</span>
+        <h2>Start with everything the patient can make</h2>
+        <p>A single person carries billions of different T cell receptors. Which of them see a tumour, a drug or the body's own tissue cannot be guessed from the sequence. So we use high-throughput in vitro assays to read the response instead: functional screening of T cell clones determines experimentally what each receptor recognises, rather than predicting it.</p>
+        <p>We have optimized sensitive target-agnostic screening methods for the high-throughput isolation of antigen-specific T cells recognizing naturally processed peptides from patients.</p>
+        <p class="cite">Cassotta et al., <a href="https://www.nature.com/articles/s41591-019-0568-2"><em>Nature Medicine</em> 2019</a> · PMID: 31501610</p>
+      </div>
+      <figure class="reveal figure-wide" style="max-width:100%">
+        <div class="figure-box has-svg">
+          <svg viewBox="0 0 880 250" role="img" aria-label="Four steps of clonal analysis. One: the ex vivo memory repertoire, a large polyclonal population in which only a few cells are antigen-specific. Two: antigen is added and the responding cells are enriched, then their receptors sequenced. Three: the enriched cells are cloned by limiting dilution at 0.5 cells per well, so most wells stay empty. Four: each clone expands from a single cell and so carries one receptor, shown as three groups of clones labelled TCR-1, TCR-2 and TCR-3.">
+            <g font-family="Inter, system-ui, sans-serif" fill="currentColor">
+              <!-- stage titles -->
+              <!-- Numbered eyebrows in the accent, matching the "01 · Repertoire"
+                   language the rest of the site uses, then the stage name. Only
+                   stage 03 carries a line of small type under it: the dilution
+                   is the one number the picture cannot show on its own. -->
+              <g text-anchor="middle">
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="var(--accent)">
+                  <text x="97" y="20">01</text><text x="270" y="20">02</text>
+                  <text x="475" y="20">03</text><text x="740" y="20">04</text>
+                </g>
+                <g font-size="12.5" opacity=".85">
+                  <text x="97" y="40">Ex vivo repertoire</text>
+                  <text x="270" y="40">Enrich antigen-specific T cells</text>
+                  <text x="475" y="40">Clone by limiting dilution</text>
+                  <text x="740" y="40">T cell clones</text>
+                </g>
+                <g font-size="9.5" opacity=".5">
+                  <text x="475" y="56">0.5 cells per well</text>
+                </g>
+              </g>
+
+              <!-- 1 · ex vivo: the specific clones are a sliver of the repertoire.
+                   The positions are jittered off their grid on purpose - a regular
+                   lattice here would read as a second plate and collide with the
+                   limiting-dilution plate in stage 03. -->
+              <g stroke="currentColor" stroke-opacity=".2" stroke-width="1.2" fill="currentColor" fill-opacity=".08">
+                <circle cx="34" cy="78" r="9"/><circle cx="59" cy="84" r="9"/><circle cx="85" cy="77" r="9"/><circle cx="111" cy="83" r="9"/><circle cx="137" cy="78" r="9"/><circle cx="162" cy="85" r="9"/>
+                <circle cx="24" cy="108" r="9"/><circle cx="50" cy="101" r="9"/><circle cx="102" cy="100" r="9"/><circle cx="128" cy="106" r="9"/><circle cx="154" cy="100" r="9"/>
+                <circle cx="36" cy="131" r="9"/><circle cx="61" cy="126" r="9"/><circle cx="87" cy="133" r="9"/><circle cx="139" cy="132" r="9"/><circle cx="164" cy="126" r="9"/>
+                <circle cx="25" cy="154" r="9"/><circle cx="51" cy="159" r="9"/><circle cx="103" cy="158" r="9"/><circle cx="129" cy="153" r="9"/><circle cx="155" cy="159" r="9"/>
+                <circle cx="37" cy="178" r="9"/><circle cx="63" cy="183" r="9"/><circle cx="89" cy="177" r="9"/><circle cx="115" cy="182" r="9"/><circle cx="141" cy="178" r="9"/>
+              </g>
+              <g stroke="currentColor" stroke-opacity=".2" stroke-width="1.2">
+                <circle cx="76" cy="107" r="9" fill="var(--hot)"/>
+                <circle cx="113" cy="127" r="9" fill="var(--accent)"/>
+                <circle cx="77" cy="152" r="9" fill="currentColor" fill-opacity=".45"/>
+              </g>
+
+              <path d="M184 128 H206" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M214 128 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+              <text x="199" y="112" text-anchor="middle" font-size="9" opacity=".5">+ antigen</text>
+
+              <!-- 2 · the responding cells, expanded and sorted -->
+              <g stroke="currentColor" stroke-opacity=".2" stroke-width="1.2">
+                <circle cx="233" cy="90" r="11" fill="var(--hot)"/>
+                <circle cx="268" cy="85" r="11" fill="var(--accent)"/>
+                <circle cx="303" cy="92" r="11" fill="currentColor" fill-opacity=".45"/>
+                <circle cx="228" cy="125" r="11" fill="var(--accent)"/>
+                <circle cx="264" cy="130" r="11" fill="currentColor" fill-opacity=".45"/>
+                <circle cx="300" cy="122" r="11" fill="var(--hot)"/>
+                <circle cx="238" cy="160" r="11" fill="currentColor" fill-opacity=".45"/>
+                <circle cx="272" cy="164" r="11" fill="var(--hot)"/>
+                <circle cx="306" cy="157" r="11" fill="var(--accent)"/>
+              </g>
+              <path d="M268 184 V204" stroke="var(--hot)" stroke-width="2"/>
+              <path d="M268 212 l-4.5 -9 h9 z" fill="var(--hot)"/>
+              <text x="268" y="230" text-anchor="middle" font-size="10.5" fill="var(--hot)">TCR sequencing</text>
+
+              <path d="M332 128 H354" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M362 128 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+
+              <!-- 3 · limiting dilution: most wells stay empty, a few take one cell -->
+              <rect x="392" y="80" width="170" height="96" rx="7" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+              <g fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.2">
+                <circle cx="406" cy="97" r="6.5"/><circle cx="426" cy="97" r="6.5"/><circle cx="446" cy="97" r="6.5"/><circle cx="466" cy="97" r="6.5"/><circle cx="486" cy="97" r="6.5"/><circle cx="506" cy="97" r="6.5"/><circle cx="526" cy="97" r="6.5"/><circle cx="546" cy="97" r="6.5"/>
+                <circle cx="406" cy="120" r="6.5"/><circle cx="446" cy="120" r="6.5"/><circle cx="466" cy="120" r="6.5"/><circle cx="506" cy="120" r="6.5"/><circle cx="526" cy="120" r="6.5"/><circle cx="546" cy="120" r="6.5"/>
+                <circle cx="406" cy="143" r="6.5"/><circle cx="426" cy="143" r="6.5"/><circle cx="446" cy="143" r="6.5"/><circle cx="486" cy="143" r="6.5"/><circle cx="526" cy="143" r="6.5"/><circle cx="546" cy="143" r="6.5"/>
+                <circle cx="426" cy="166" r="6.5"/><circle cx="446" cy="166" r="6.5"/><circle cx="486" cy="166" r="6.5"/><circle cx="506" cy="166" r="6.5"/><circle cx="526" cy="166" r="6.5"/><circle cx="546" cy="166" r="6.5"/>
+              </g>
+              <g stroke="currentColor" stroke-opacity=".2" stroke-width="1">
+                <circle cx="426" cy="120" r="6.5" fill="var(--hot)"/>
+                <circle cx="486" cy="120" r="6.5" fill="currentColor" fill-opacity=".45"/>
+                <circle cx="466" cy="143" r="6.5" fill="var(--accent)"/>
+                <circle cx="506" cy="143" r="6.5" fill="var(--hot)"/>
+                <circle cx="406" cy="166" r="6.5" fill="var(--accent)"/>
+                <circle cx="466" cy="166" r="6.5" fill="currentColor" fill-opacity=".45"/>
+              </g>
+
+              <path d="M574 128 H596" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M604 128 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+              <text x="585" y="112" text-anchor="middle" font-size="9" opacity=".5">expand</text>
+
+              <!-- 4 · every cell in a clone carries the same receptor -->
+              <g stroke="currentColor" stroke-opacity=".2" stroke-width="1.2">
+                <g fill="var(--hot)">
+                  <circle cx="660" cy="96" r="12"/><circle cx="686" cy="90" r="12"/><circle cx="673" cy="118" r="12"/>
+                </g>
+                <g fill="var(--accent)">
+                  <circle cx="770" cy="90" r="12"/><circle cx="796" cy="96" r="12"/><circle cx="783" cy="118" r="12"/>
+                </g>
+                <g fill="currentColor" fill-opacity=".45">
+                  <circle cx="715" cy="152" r="12"/><circle cx="741" cy="146" r="12"/><circle cx="728" cy="174" r="12"/>
+                </g>
+              </g>
+
+              <!-- legend -->
+              <g font-size="10.5" opacity=".8">
+                <rect x="648" y="216" width="11" height="11" rx="2" fill="var(--hot)"/><text x="665" y="226">TCR-1</text>
+                <rect x="712" y="216" width="11" height="11" rx="2" fill="var(--accent)"/><text x="729" y="226">TCR-2</text>
+                <rect x="776" y="216" width="11" height="11" rx="2" fill="currentColor" fill-opacity=".45"/><text x="793" y="226">TCR-3</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Clonal analysis of antigen specificity. Antigen-specific T cells are a sliver of the memory repertoire, so they are enriched on their response to antigen before their receptors are sequenced. Cloning at limiting dilution — 0.5 cells per well, which leaves most wells empty — means each clone grows from one cell and carries one receptor, whose specificity and function can then be tested on its own.</figcaption>
+      </figure>
+      <figure class="reveal figure-wide" style="max-width:100%">
+        <div class="figure-box has-img">
+          <img src="images/figures/crop-repertoire.jpg" width="759" height="218" loading="lazy"
+               alt="456 T cell clones plotted along the influenza H1 haemagglutinin sequence; almost all of them stack over a single region near residue 425.">
+        </div>
+        <figcaption>456 T cell clones from one donor, mapped along a whole influenza protein. Nearly all of them read the same short stretch — that is immunodominance.<br>
+          <span class="cite">Cassotta et al., <a href="https://doi.org/10.1084/jem.20200206"><em>J Exp Med</em> 2020</a>, Fig. 1D. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split flip">
+      <div class="reveal">
+        <span class="eyebrow">02 · Clone → 03 · Epitope</span>
+        <h2>Read the receptor, then find the peptide it recognises</h2>
+        <p>Once a responding clone is in hand, we sequence its receptor and work out the exact peptide it recognises and which MHC molecule presents it. We have built pipelines for in-depth characterization of TCR sequences, cognate epitopes, and MHC restriction.</p>
+        <p>Truncating the peptide one residue at a time shows where recognition starts and stops: the shortest stretch that still works is the epitope.</p>
+        <p class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://www.science.org/doi/10.1126/science.abg8985"><em>Science</em> 2021</a> · PMID: 34006597</p>
+      </div>
+      <figure class="reveal">
+        <div class="figure-box has-img">
+          <img src="images/figures/crop-epitope.jpg" width="260" height="288" loading="lazy"
+               alt="A series of peptides from the SARS-CoV-2 spike region 346 to 365, each one residue shorter, with the response dropping away once the core is cut.">
+        </div>
+        <figcaption>Trimming one peptide residue by residue until the T cells stop responding. What remains is the epitope.<br>
+          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 3F. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <figure class="reveal figure-wide" style="max-width:790px">
+        <div class="figure-box has-img">
+          <img src="images/figures/crop-fig3ab.jpg" width="742" height="297" loading="lazy"
+               alt="Left: a pie chart of the receptor V gene usage across 329 T cell clones responding to one epitope. Right: twenty-five donut charts, one per patient, each divided into that patient's responding clones; some show a handful of segments, others dozens.">
+        </div>
+        <figcaption>One epitope, 329 T cell clones, 25 patients. The pie shows which receptor V genes those clones use; each ring is one patient's own clonal response to the same short stretch of protein. Different people reach the same target with very different repertoires.<br>
+          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 3A–B. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        </figcaption>
+      </figure>
+      <figure class="reveal figure-wide" style="max-width:600px; margin-top:2.6rem">
+        <div class="figure-box has-img">
+          <img src="images/figures/crop-overlap.jpg" width="557" height="212" loading="lazy"
+               alt="Three scatter plots for one patient, comparing clonotype frequencies between central memory, effector memory and circulating T follicular helper cells; each plot is annotated with the number of clonotypes shared between the two subsets.">
+        </div>
+        <figcaption>The same responding clones turn up across memory compartments. Each point is one clonotype, plotted by its frequency in two subsets at once; the number counts those shared between them.<br>
+          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 1C. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <span class="eyebrow">04 · Target identification · MHC immunopeptidomics</span>
+        <h2>Ask the target cell which peptides are actually naturally presented on MHC</h2>
+        <p>We have algorithms to effectively predict peptide binding to MHC. However, not all potential binders are indeed generated during natural antigen processing and presented on the surface of antigen-presenting cells. Mass spectrometry-based immunopeptidomics takes the opposite route. MHC molecules are purified straight from the cell and the peptides bound to them are identified by mass spectrometry, so what comes out is the set of naturally processed peptides that is exposed to the immune system.</p>
+        <p>MHC class I and class II complexes are captured by immunoaffinity chromatography, their peptides eluted, separated by reversed-phase chromatography and identified by LC–MS/MS. The two classes give characteristically different ligands: class I a tight distribution around 8–11 residues, set by its closed binding groove, class II a broader one centred near 13–17, because its groove is open at both ends.</p>
+        <p>Identified peptides then inform our T cell screening campaigns. Being processed and presented on MHC is necessary but not sufficient for immunogenicity: the latter depends on the availability of cognate T cells. Having identified the set of potential targets that are naturally processed, we go to the next step — testing their potential immunogenicity by screening the patient's endogenous T cell repertoire. We screen against real ligands, instead of predicted ones.</p>
+        <p class="cite">Cassotta et al., <a href="https://www.nature.com/articles/s41591-019-0568-2"><em>Nature Medicine</em> 2019</a> · PMID: 31501610 — Cassotta et al., <a href="https://doi.org/10.1084/jem.20200206"><em>J Exp Med</em> 2020</a> · PMID: 32640466</p>
+      </div>
+      <figure class="reveal figure-wide" style="max-width:100%">
+        <div class="figure-box has-svg">
+          <!-- Redrawn here rather than placed as the slide image it came from:
+               that slide is built from licensed illustration assets and carries a
+               white panel and purple heading that would sit badly on either
+               theme. Drawn as SVG it inherits currentColor, so it follows dark
+               mode like the other schematics on this page, and there is no
+               third-party artwork to license. The length histogram is the shape
+               of the published distributions, not a reproduction of their
+               counts - which is why its y axis is deliberately unnumbered. -->
+          <svg viewBox="0 0 880 250" role="img" aria-label="Four steps of mass spectrometry-based MHC immunopeptidomics. One: an antigen-presenting cell takes up antigen and displays peptides on MHC class I and class II molecules. Two: the MHC-peptide complexes are purified by immunoaffinity and reversed-phase chromatography. Three: the eluted peptides are sequenced by liquid chromatography tandem mass spectrometry, shown as a mass spectrum above the instrument. Four: a histogram of peptides identified by length, in which class I ligands cluster at eight to eleven residues and class II ligands form a broader peak around thirteen to seventeen.">
+            <g font-family="Inter, system-ui, sans-serif" fill="currentColor">
+              <!-- Stage headings, in the numbered language the schematic in
+                   section 01 further up this page already uses. -->
+              <g text-anchor="middle">
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.1" fill="var(--accent)">
+                  <text x="95" y="20">01</text><text x="290" y="20">02</text>
+                  <text x="490" y="20">03</text><text x="745" y="20">04</text>
+                </g>
+                <g font-size="12.5" opacity=".85">
+                  <text x="95" y="40">Antigen-presenting cell</text>
+                  <text x="290" y="40">Purify MHC–peptide complexes</text>
+                  <text x="490" y="40">Sequence by LC–MS/MS</text>
+                  <text x="745" y="40">Naturally presented peptides</text>
+                </g>
+                <g font-size="9.5" opacity=".5">
+                  <text x="290" y="56">immunoaffinity + reversed phase</text>
+                </g>
+              </g>
+
+              <!-- 1 · the presenting cell. The two MHC markers have vertical
+                   stems rather than radial ones: at this size a tilted stem
+                   reads as a drawing error, not as a membrane normal. -->
+              <g stroke="currentColor" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round">
+                <path d="M95 114 V104 M121 121 l7 -7 M69 121 l-7 -7 M61 148 H51 M129 148 h10 M69 175 l-7 7 M121 175 l7 7 M95 182 v10"/>
+              </g>
+              <circle cx="95" cy="148" r="34" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-opacity=".28" stroke-width="1.4"/>
+              <circle cx="95" cy="152" r="12" fill="currentColor" fill-opacity=".14"/>
+              <text x="95" y="155.5" font-size="8.5" text-anchor="middle" opacity=".55">DC</text>
+              <ellipse cx="26" cy="186" rx="6" ry="3.4" fill="var(--hot)" fill-opacity=".8" transform="rotate(-28 26 186)"/>
+              <path d="M34 181 Q48 172 60 170" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.4"/>
+              <path d="M66 168 l-8.4 -1.6 l3.4 5.8 z" fill="currentColor" fill-opacity=".4"/>
+              <g stroke="currentColor" stroke-opacity=".5" stroke-width="1.5" fill="none">
+                <path d="M69 127 V118 M64 118 H74"/>
+                <path d="M121 127 V118 M116 118 H126"/>
+              </g>
+              <circle cx="69" cy="114" r="2.4" fill="var(--accent)"/>
+              <circle cx="121" cy="114" r="2.4" fill="var(--hot)"/>
+              <g font-size="8.5" opacity=".6">
+                <text x="62" y="107" text-anchor="end">MHC-I</text>
+                <text x="128" y="107">MHC-II</text>
+              </g>
+
+              <path d="M156 150 H196" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M204 150 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+
+              <!-- 2 · the complexes, off the cell and in solution. Peptide colour
+                   tracks the class that carried it, same two colours as stage 01. -->
+              <g stroke="currentColor" stroke-opacity=".45" stroke-width="1.4" fill="none">
+                <path d="M243 142 V134 M238.5 134 H247.5"/>
+                <path d="M274 128 V120 M269.5 120 H278.5"/>
+                <path d="M306 146 V138 M301.5 138 H310.5"/>
+                <path d="M337 130 V122 M332.5 122 H341.5"/>
+                <path d="M288 168 V160 M283.5 160 H292.5"/>
+              </g>
+              <g fill="none" stroke-width="1.6" stroke-linecap="round">
+                <path d="M238 129 q2.5 -3.4 5 0 q2.5 3.4 5 0" stroke="var(--accent)"/>
+                <path d="M269 115 q2.5 -3.4 5 0 q2.5 3.4 5 0" stroke="var(--hot)"/>
+                <path d="M301 133 q2.5 -3.4 5 0 q2.5 3.4 5 0" stroke="var(--hot)"/>
+                <path d="M332 117 q2.5 -3.4 5 0 q2.5 3.4 5 0" stroke="var(--accent)"/>
+                <path d="M283 155 q2.5 -3.4 5 0 q2.5 3.4 5 0" stroke="var(--hot)"/>
+              </g>
+
+              <path d="M366 150 H406" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M414 150 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+
+              <!-- 3 · the instrument, with the spectrum it produces above it. The
+                   wedge between the two is the slide's callout, kept because it
+                   says "this panel is what that box measures" without a label. -->
+              <path d="M470 172 H512 L543 158 H437 Z" fill="currentColor" fill-opacity=".05"/>
+              <rect x="437" y="96" width="106" height="62" rx="3" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+              <g stroke-width="1.6" stroke-linecap="round">
+                <g stroke="var(--accent)" stroke-opacity=".55">
+                  <path d="M446 148 V142"/><path d="M452 148 V134"/><path d="M458 148 V140"/>
+                  <path d="M470 148 V137"/><path d="M482 148 V130"/><path d="M488 148 V139"/>
+                  <path d="M500 148 V126"/><path d="M512 148 V135"/><path d="M524 148 V131"/>
+                  <path d="M530 148 V141"/><path d="M536 148 V144"/>
+                </g>
+                <g stroke="var(--hot)">
+                  <path d="M464 148 V122"/><path d="M476 148 V114"/><path d="M506 148 V108"/>
+                </g>
+              </g>
+              <path d="M441 148 H539" stroke="currentColor" stroke-opacity=".22"/>
+              <text x="490" y="155" font-size="7.5" text-anchor="middle" opacity=".45" font-style="italic">m/z</text>
+              <rect x="455" y="172" width="70" height="30" rx="4" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".22"/>
+              <rect x="494" y="177" width="26" height="20" rx="2" fill="currentColor" fill-opacity=".2"/>
+              <g stroke="currentColor" stroke-opacity=".25" stroke-width="1.2">
+                <path d="M462 179 H484 M462 185 H484 M462 191 H478"/>
+              </g>
+
+              <path d="M558 150 H598" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M606 150 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+
+              <!-- 4 · length distribution. Class I is held in a closed groove and
+                   lands at 8-11; class II is open-ended and runs long. The y axis
+                   carries no numbers on purpose: this is the published shape,
+                   not the published counts. -->
+              <g font-size="8.5" opacity=".65">
+                <rect x="690" y="72" width="8" height="8" rx="1.5" fill="currentColor" fill-opacity=".35"/>
+                <text x="702" y="79">MHC-I</text>
+                <rect x="752" y="72" width="8" height="8" rx="1.5" fill="var(--hot)"/>
+                <text x="764" y="79">MHC-II</text>
+              </g>
+              <g fill="currentColor" fill-opacity=".35">
+                <rect x="631" y="100" width="7" height="100"/><rect x="649" y="153" width="7" height="47"/>
+                <rect x="667" y="174" width="7" height="26"/><rect x="685" y="190" width="7" height="10"/>
+                <rect x="703" y="197" width="7" height="3"/><rect x="721" y="198" width="7" height="2"/>
+                <rect x="739" y="198" width="7" height="2"/><rect x="757" y="199" width="7" height="1"/>
+              </g>
+              <g fill="var(--hot)">
+                <rect x="639" y="180" width="7" height="20"/><rect x="657" y="192" width="7" height="8"/>
+                <rect x="675" y="191" width="7" height="9"/><rect x="693" y="183" width="7" height="17"/>
+                <rect x="711" y="160" width="7" height="40"/><rect x="729" y="140" width="7" height="60"/>
+                <rect x="747" y="130" width="7" height="70"/><rect x="765" y="133" width="7" height="67"/>
+                <rect x="783" y="154" width="7" height="46"/><rect x="801" y="176" width="7" height="24"/>
+                <rect x="819" y="187" width="7" height="13"/><rect x="837" y="192" width="7" height="8"/>
+                <rect x="855" y="195" width="7" height="5"/>
+              </g>
+              <path d="M625 96 V200 H866" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.2"/>
+              <g font-size="8.5" opacity=".5" text-anchor="middle">
+                <text x="638" y="212">8</text><text x="710" y="212">12</text>
+                <text x="782" y="212">16</text><text x="854" y="212">20</text>
+              </g>
+              <text x="745" y="229" font-size="9" text-anchor="middle" opacity=".5">peptide length (aa)</text>
+              <text x="617" y="148" font-size="9" text-anchor="middle" opacity=".5" transform="rotate(-90 617 148)">peptides identified</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Target-agnostic discovery of naturally presented MHC peptides. Antigen-presenting cells are lysed, their MHC class I and class II complexes captured by immunoaffinity chromatography, and the bound peptides eluted and sequenced by LC–MS/MS. The length distribution is the readout that separates the two classes: class I ligands sit in a closed groove and cluster at 8–11 residues, while class II ligands hang out of an open-ended groove and run longer. The histogram follows the shape of the published distributions; the counts themselves are not reproduced.<br>
+          <span class="cite">Method as in Cassotta et al., <a href="https://www.nature.com/articles/s41591-019-0568-2"><em>Nature Medicine</em> 2019</a> and <a href="https://doi.org/10.1084/jem.20200206"><em>J Exp Med</em> 2020</a>. Schematic drawn for this site.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <span class="eyebrow">05 · New immunotherapies</span>
+        <h2>From receptor to therapy</h2>
+        <p>Learning from nature, we aim to unleash the full potential of the immune system to shape the future of immunotherapy. TCRs isolated from patients are engrafted into T cells, NK cells and γδ-T cells by precise genome editing, creating cells that recognise the tumour through the TCR and resist escape by MHC loss. The same map of myeloma antigens points the other way as well: epitopes we find to be naturally presented and genuinely immunogenic are the ones worth putting into a vaccine. On that basis we are developing personalized vaccine-based immunotherapies for multiple myeloma, designed to mobilise a patient's own T cells against their tumour.</p>
+        <a class="btn ghost" href="funding.html">Funded projects →</a>
+      </div>
+      <figure class="reveal figure-wide" style="max-width:100%">
+        <div class="figure-box has-svg">
+          <svg viewBox="0 0 1060 350" role="img" aria-label="The work runs in two phases, starting from the patient's endogenous T cell repertoire, drawn as a cloud of dots in which only a handful are highlighted. Phase one, discovery: myeloma-specific T cell clones are isolated, and from them come the relevant T cell receptors above and the immunodominant epitopes below. Phase two, design: the receptors are engineered into T cells, NK cells and gamma-delta T cells, while the epitopes are built into a personalized vaccine. Both converge on the myeloma cell.">
+            <g font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">
+              <!-- The two phases sit on faint bands, so the eye groups the four
+                   boxes into "what we find" and "what we build" before reading
+                   any of the labels. -->
+              <g fill="currentColor" fill-opacity=".035">
+                <rect x="198" y="24" width="400" height="258" rx="16"/>
+                <rect x="640" y="24" width="252" height="258" rx="16"/>
+              </g>
+
+              <!-- the endogenous repertoire: mostly bystanders, a handful that matter -->
+              <g fill="currentColor" fill-opacity=".26">
+                <circle cx="42" cy="68" r="3"/><circle cx="64" cy="58" r="3"/><circle cx="86" cy="62" r="3"/><circle cx="108" cy="74" r="3"/>
+                <circle cx="28" cy="90" r="3"/><circle cx="50" cy="86" r="3"/><circle cx="96" cy="90" r="3"/><circle cx="118" cy="96" r="3"/>
+                <circle cx="22" cy="112" r="3"/><circle cx="44" cy="108" r="3"/><circle cx="66" cy="106" r="3"/><circle cx="110" cy="116" r="3"/><circle cx="130" cy="108" r="3"/>
+                <circle cx="26" cy="134" r="3"/><circle cx="48" cy="132" r="3"/><circle cx="70" cy="130" r="3"/><circle cx="114" cy="138" r="3"/><circle cx="132" cy="130" r="3"/>
+                <circle cx="24" cy="156" r="3"/><circle cx="46" cy="156" r="3"/><circle cx="90" cy="158" r="3"/><circle cx="112" cy="156" r="3"/><circle cx="130" cy="150" r="3"/>
+                <circle cx="32" cy="178" r="3"/><circle cx="54" cy="176" r="3"/><circle cx="76" cy="178" r="3"/><circle cx="98" cy="176" r="3"/><circle cx="120" cy="174" r="3"/>
+                <circle cx="44" cy="198" r="3"/><circle cx="66" cy="200" r="3"/><circle cx="108" cy="194" r="3"/>
+                <circle cx="58" cy="218" r="3"/><circle cx="80" cy="218" r="3"/><circle cx="100" cy="214" r="3"/>
+              </g>
+              <g fill="var(--hot)">
+                <circle cx="72" cy="84" r="4.5"/><circle cx="88" cy="112" r="4.5"/>
+                <circle cx="68" cy="154" r="4.5"/><circle cx="88" cy="198" r="4.5"/>
+              </g>
+              <text x="78" y="256" text-anchor="middle" opacity=".75">Endogenous patient</text>
+              <text x="78" y="272" text-anchor="middle" opacity=".75">T cell repertoire</text>
+
+              <path d="M148 140 H188" stroke="currentColor" stroke-opacity=".35" stroke-width="2" fill="none"/>
+              <path d="M196 140 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".45"/>
+
+              <!-- phase 1 · discovery -->
+              <text x="216" y="50" font-size="10" letter-spacing="1.2" fill="var(--accent)">PHASE 1 · DISCOVERY</text>
+              <rect x="216" y="113" width="158" height="54" rx="8" fill="var(--surface)" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+              <text x="295" y="135" text-anchor="middle" font-size="11" opacity=".85">Myeloma-specific</text>
+              <text x="295" y="151" text-anchor="middle" font-size="11" opacity=".85">T cell clones</text>
+
+              <!-- one source, two findings: up to the receptors, down to the epitopes -->
+              <path d="M374 140 H392 M392 90 V214 M392 90 H404 M392 214 H404" stroke="currentColor" stroke-opacity=".35" stroke-width="2" fill="none"/>
+              <g fill="currentColor" fill-opacity=".45">
+                <path d="M412 90 l-9 -4.5 v9 z"/><path d="M412 214 l-9 -4.5 v9 z"/>
+              </g>
+
+              <rect x="412" y="68" width="166" height="44" rx="8" fill="var(--surface)" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+              <text x="495" y="95" text-anchor="middle" font-size="11" opacity=".85">Relevant TCRs</text>
+
+              <rect x="412" y="186" width="166" height="56" rx="8" fill="var(--surface)" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+              <text x="495" y="209" text-anchor="middle" font-size="11" opacity=".85">Immunodominant</text>
+              <text x="495" y="225" text-anchor="middle" font-size="11" opacity=".85">epitopes</text>
+
+              <!-- phase 1 to phase 2 -->
+              <g stroke="currentColor" stroke-opacity=".35" stroke-width="2" fill="none">
+                <path d="M578 90 H626"/><path d="M578 214 H626"/>
+              </g>
+              <g fill="currentColor" fill-opacity=".45">
+                <path d="M634 90 l-9 -4.5 v9 z"/><path d="M634 214 l-9 -4.5 v9 z"/>
+              </g>
+
+              <!-- phase 2 · design -->
+              <text x="658" y="50" font-size="10" letter-spacing="1.2" fill="var(--accent)">PHASE 2 · DESIGN</text>
+              <rect x="658" y="62" width="216" height="56" rx="8" fill="var(--hot)" fill-opacity=".08" stroke="var(--hot)" stroke-width="2"/>
+              <text x="766" y="85" text-anchor="middle" font-size="11" opacity=".85">Engineered T, NK</text>
+              <text x="766" y="101" text-anchor="middle" font-size="11" opacity=".85">and γδ-T cells</text>
+
+              <rect x="658" y="186" width="216" height="56" rx="8" fill="var(--hot)" fill-opacity=".08" stroke="var(--hot)" stroke-width="2"/>
+              <text x="766" y="219" text-anchor="middle" font-size="11" opacity=".85">Personalized vaccine</text>
+
+              <!-- both designs converge on the tumour -->
+              <path d="M874 90 H912 M874 214 H912 M912 90 V214 M912 152 H938" stroke="var(--hot)" stroke-width="2" fill="none"/>
+              <path d="M946 152 l-9 -4.5 v9 z" fill="var(--hot)"/>
+              <circle cx="990" cy="152" r="34" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+              <path d="M969 131 l42 42 M1011 131 l-42 42" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>
+              <text x="990" y="212" text-anchor="middle" opacity=".75">Myeloma cell</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Two phases, one starting point. Out of a patient's whole T cell repertoire we isolate the clones that respond, and read two things from them: the receptors worth engrafting, and the epitopes worth vaccinating against. Both are then designed into therapies that converge on the same tumour cell.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Current projects</span>
+        <h2>What we are working on now</h2>
+        <p class="lead">Our main programme is multiple myeloma, a malignancy of plasma cells that remains incurable because of recurrent relapses. Myeloma cells abundantly produce a monoclonal antibody, the M-protein, whose fragments are presented on MHC molecules and can be targeted by T cells — yet the endogenous T cell response fails to control the disease, and why remains incompletely understood.</p>
+      </div>
+      <div class="cards triples">
+        <div class="card reveal">
+          <span class="tag">Myeloma-reactive T cells</span>
+          <h3>Reading the response in the bone marrow</h3>
+          <p>Combining antigenic stimulation and TCR sequencing to dissect the repertoire of myeloma-reactive T cells in patients' bone marrow, and to quantify effector and regulatory T cells.</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag">Public epitopes</span>
+          <h3>TCRs against shared targets</h3>
+          <p>Isolating TCRs that target epitopes uniformly and abundantly presented by myeloma cells — peptides from the immunoglobulin constant regions and from mutated driver oncogenes, restricted by prevalent HLA alleles.</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag">Resisting escape</span>
+          <h3>Dual-targeting cytotoxic cells</h3>
+          <p>Engrafting myeloma-reactive TCRs into allogeneic NK cells and γδ-T cells, so the resulting cells can kill myeloma by both TCR-mediated and NK receptor-mediated mechanisms, even when tumours lose MHC.</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag">Predicting response</span>
+          <h3>Who responds to T cell engagers</h3>
+          <p>Dissecting the myeloma-reactive TCR repertoire to build predictive models of clinical response to T cell engager therapy.</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag">Personalized vaccines</span>
+          <h3>Vaccinating against the patient's own tumour</h3>
+          <p>Turning the epitopes we identify as naturally presented and immunogenic into personalized vaccine-based immunotherapies for multiple myeloma, designed to expand a patient's own myeloma-reactive T cells.</p>
+        </div>
+      </div>
+      <div class="btn-row"><a class="btn ghost" href="funding.html">Funded projects and summaries →</a></div>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+<script data-goatcounter="https://cassottalab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

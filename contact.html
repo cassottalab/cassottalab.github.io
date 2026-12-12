@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Cassotta Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Get in touch</h1>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap contact-grid">
+      <div class="card reveal">
+        <span class="tag">Email</span>
+        <h3>Antonino Cassotta</h3>
+        <p>Assistant Professor<br><a href="mailto:antonino.cassotta@ki.se">antonino.cassotta@ki.se</a></p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Visiting address</span>
+        <address>
+          <p>Karolinska Institutet<br>H7 Medicin / NEO / HERM (7th floor)<br>Blickagången 16<br>141 52 Huddinge, Sweden</p>
+        </address>
+        <a href="https://www.google.com/maps/search/?api=1&query=Blickag%C3%A5ngen+16+Huddinge">Open in maps →</a>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Deliveries of goods</span>
+        <address>
+          <p>Karolinska Institutet<br>Neo-N7/HERM/Cassotta<br>Hälsovägen 7C (Neo, elevator M1, floor 8)<br>141 57 Huddinge, Sweden</p>
+        </address>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="reveal">Find us</h2>
+      <p class="lead reveal">The lab is in Neo, on Karolinska Institutet's Flemingsberg campus, a few minutes' walk from Flemingsberg station.</p>
+      <!-- The map is a Google embed, so it only loads once the visitor scrolls to it.
+           Replacing the src with an OpenStreetMap iframe would avoid the third-party
+           request altogether, if that ever matters more than the familiar interface. -->
+      <div class="map reveal">
+        <iframe
+          title="Map showing Neo, Blickagången 16, Huddinge"
+          src="https://www.google.com/maps?q=Blickag%C3%A5ngen+16,+141+52+Huddinge,+Sweden&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <p class="muted reveal"><a href="https://www.google.com/maps/search/?api=1&amp;query=Blickag%C3%A5ngen+16+Huddinge">Open in Google Maps →</a></p>
+
+      <!-- Press images from KI Mediabank (mediabank.ki.se/detail/5635 and /5633),
+           resized to 1200px. The terms allow resizing and cropping but no other
+           editing, bar commercial use, and require the photographer to be
+           credited beside the image - hence the credit in each caption. -->
+      <!-- The two Neo photographs are held back until their use here is cleared.
+           They are Martin Stenmark's, published by KI, and nothing on the page
+           they came from grants reuse on a third-party site - so the safe order
+           is permission first, publish second. The original markup is kept below
+           each placeholder: once KI confirms, swap the <span> for the commented
+           <img> and restore the credit line in the caption, which the licence
+           will require. The files are still in images/ but unreferenced; see
+           images/CREDITS.txt. -->
+      <div class="photo-row reveal">
+        <figure>
+          <!-- <img src="images/neo-exterior.jpg" alt="The Neo building at Karolinska Institutet's Flemingsberg campus, seen from outside" width="1200" height="800" loading="lazy"> -->
+          <span class="placeholder">Photo of Neo from outside<br>pending permission</span>
+          <figcaption>Neo, on KI's Flemingsberg campus.</figcaption>
+        </figure>
+        <figure>
+          <!-- <img src="images/neo-interior.jpg" alt="The atrium inside Neo, with its coloured glass balustrades and skylight" width="1200" height="800" loading="lazy"> -->
+          <span class="placeholder">Photo of the Neo atrium<br>pending permission</span>
+          <figcaption>The atrium inside Neo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+<script data-goatcounter="https://cassottalab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

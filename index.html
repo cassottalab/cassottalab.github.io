@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cassotta Lab · Antigen-specific T cell repertoires · Karolinska Institutet</title>
+  <meta name="google-site-verification" content="qQLJWKOtb3MbNnxkba5ktbKJtUwwf70gl73hbXsHHnQ">
+  <meta name="description" content="The Cassotta Lab at Karolinska Institutet dissects the human T cell repertoire, one clone at a time, to find receptors and epitopes worth turning into therapies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <canvas id="clones" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow">Antigen-specific T cell repertoires</span>
+      <h1>Out of billions of T cell clones, <em>a handful</em> decide the response.</h1>
+      <p class="lead">We map the repertoire of human T cells one clone at a time, to learn why the immune system attacks some targets and tolerates others. Learning from nature, we look for the receptors and epitopes worth turning into therapies.</p>
+      <div class="btn-row">
+        <a class="btn" href="research.html">Our research →</a>
+        <a class="btn ghost" href="join.html">Join the lab</a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Antonino Cassotta</strong>, Assistant Professor</span>
+        <span>Karolinska Institutet</span>
+        <a href="mailto:antonino.cassotta@ki.se">antonino.cassotta@ki.se</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <span class="eyebrow">How we work</span>
+        <h2>From the whole repertoire down to the T cell clones that matter</h2>
+        <p class="lead">Every project follows the same path: start with everything a patient's immune system can make, and end with the one clone worth building a therapy on.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true"><g fill="currentColor" opacity=".35">
+            <circle cx="8" cy="10" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="14" cy="44" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="44" cy="38" r="3"/><circle cx="58" cy="22" r="3"/><circle cx="66" cy="46" r="3"/><circle cx="78" cy="8" r="3"/><circle cx="86" cy="30" r="3"/><circle cx="100" cy="16" r="3"/><circle cx="108" cy="42" r="3"/><circle cx="30" cy="48" r="3"/><circle cx="94" cy="50" r="3"/></g></svg>
+          <span class="num">01 · Repertoire</span>
+          <h3>Billions of clones</h3>
+          <p>Each of us contains a repertoire of billions of T cells, each carrying their own T cell receptor, each reactive to a different target.</p>
+        </div>
+        <div class="step reveal">
+          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true"><g fill="currentColor" opacity=".2">
+            <circle cx="8" cy="10" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="14" cy="44" r="3"/><circle cx="44" cy="38" r="3"/><circle cx="66" cy="46" r="3"/><circle cx="78" cy="8" r="3"/><circle cx="100" cy="16" r="3"/><circle cx="108" cy="42" r="3"/></g>
+            <g fill="var(--hot)"><circle cx="36" cy="14" r="5"/><circle cx="60" cy="24" r="5"/><circle cx="88" cy="32" r="5"/></g></svg>
+          <span class="num">02 · Clone</span>
+          <h3>The ones that respond</h3>
+          <p>Target-agnostic screening isolates the T cells that react to what is actually presented by the target antigen-presenting cells.</p>
+        </div>
+        <div class="step reveal">
+          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2">
+            <rect x="4" y="20" width="12" height="14" rx="3"/><rect x="20" y="20" width="12" height="14" rx="3"/><rect x="84" y="20" width="12" height="14" rx="3"/><rect x="100" y="20" width="12" height="14" rx="3"/></g>
+            <g fill="var(--hot)"><rect x="36" y="20" width="12" height="14" rx="3"/><rect x="52" y="20" width="12" height="14" rx="3"/><rect x="68" y="20" width="12" height="14" rx="3"/></g></svg>
+          <span class="num">03 · Epitope</span>
+          <h3>A single stretch</h3>
+          <p>Sequencing the receptor and mapping its epitope shows exactly which peptide it reads, on which MHC.</p>
+        </div>
+        <div class="step reveal">
+          <!-- A mass spectrum: the peaks that are actually measured stand out in
+               the accent, the rest of the trace sits back. Same idea as the
+               stage-03 panel of the immunopeptidomics schematic on the research
+               page, reduced to what survives at 120x54. -->
+          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true">
+            <g stroke="currentColor" stroke-opacity=".3" stroke-width="3" stroke-linecap="round">
+              <path d="M10 46 V36"/><path d="M18 46 V24"/><path d="M26 46 V32"/><path d="M42 46 V28"/>
+              <path d="M58 46 V34"/><path d="M66 46 V20"/><path d="M74 46 V30"/><path d="M90 46 V26"/>
+              <path d="M98 46 V34"/><path d="M106 46 V22"/>
+            </g>
+            <g stroke="var(--hot)" stroke-width="3" stroke-linecap="round">
+              <path d="M34 46 V16"/><path d="M50 46 V8"/><path d="M82 46 V12"/>
+            </g></svg>
+          <span class="num">04 · Target</span>
+          <h3>What the cell really shows</h3>
+          <p>Mass spectrometry reads the peptides genuinely presented on MHC, so screening tests real ligands rather than predicted ones.</p>
+        </div>
+        <div class="step reveal">
+          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true">
+            <circle cx="40" cy="27" r="18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+            <path d="M40 9 v-6 M40 45 v6 M22 27 h-6 M58 27 h6" stroke="var(--hot)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="27" r="6" fill="var(--hot)"/>
+            <circle cx="92" cy="27" r="14" fill="currentColor" opacity=".15"/><path d="M80 18 l24 18 M104 18 l-24 18" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/></svg>
+          <span class="num">05 · Therapy</span>
+          <h3>Design novel therapies</h3>
+          <p>The receptor is engineered into cells that recognise and kill the tumour, and the target it reads is formulated into a therapeutic vaccine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Our mission</span>
+        <p class="mission">To dissect the human T cell repertoire to improve patients' lives by identifying biomarkers and designing novel immune-based therapies.</p>
+      </div>
+      <div class="reveal">
+        <p class="lead">Learning from nature, we aim to unleash the full potential of the immune system to shape the future of immunotherapy.</p>
+        <p class="muted">The lab is part of the <a href="https://ki.se/en/medh/research-at-the-department-of-medicine-huddinge/center-for-hematology-and-regenerative-medicine-herm">Center for Hematology and Regenerative Medicine (HERM)</a> and the <a href="https://ki.se/en/research/research-areas-centres-and-networks/research-centres/center-for-cellular-cancer-therapy-c3t">Center for Cellular Cancer Therapy (C3T)</a> at Karolinska Institutet. Our current programme focuses on multiple myeloma: finding the T cell receptors that recognise myeloma cells, and turning them into cell therapies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Current funding</span>
+        <h2>What we are funded to do</h2>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <span class="tag">Swedish Research Council</span>
+          <h3>Myeloma-reactive T cells</h3>
+          <p>Mapping myeloma-reactive T cells to develop novel adoptive cell therapies for multiple myeloma.</p>
+          <span class="when">2026–2032</span>
+        </div>
+        <div class="card reveal">
+          <span class="tag">Swedish Cancer Society</span>
+          <h3>Predicting response</h3>
+          <p>Dissecting the myeloma-reactive TCR repertoire to build predictive models of clinical response to T cell engager therapy.</p>
+          <span class="when">2027–2029</span>
+        </div>
+        <div class="card reveal">
+          <span class="tag">Swedish Society for Medical Research</span>
+          <h3>TCR-based immunotherapies</h3>
+          <p>Dissection of tumor-reactive T cells to develop TCR-based immunotherapies for multiple myeloma.</p>
+          <span class="when">2026–2030</span>
+        </div>
+      </div>
+      <div class="btn-row"><a class="btn ghost" href="funding.html">All funding →</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>Curious about our work?</h2>
+        <a class="btn" href="join.html">Join us</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+<script data-goatcounter="https://cassottalab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

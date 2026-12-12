@@ -1,0 +1,48 @@
+Photographs used on the site
+============================
+
+(Figures cropped from papers are documented separately in figures/CREDITS.txt.)
+
+neo-exterior.jpg
+neo-interior.jpg
+  NOT CURRENTLY SHOWN. Held back on 12 December 2026 pending a decision; the
+  <img> tags are commented out in contact.html with placeholders in their place.
+  The files are still here but unreferenced, so they would still be published
+  with the site - delete them if the decision is not to use them.
+  Note that the terms below do appear to permit this use: they are press images
+  offered without a login, this is a KI research group page, and only the size
+  was changed. The credit line was the condition, and it was there. Re-read the
+  terms before restoring rather than relying on this summary.
+
+  "Neo KI Campus Flemingsberg", photographed 19 April 2018 by Martin Stenmark.
+  Downloaded from KI Mediabank as press images (Press Image: Ja), which are
+  available without a login:
+    https://mediabank.ki.se/detail/5635   (exterior)
+    https://mediabank.ki.se/detail/5633   (atrium)
+  Both were 1600px on the long edge; resized here to 1200x800 and saved at
+  JPEG quality 86. No other editing.
+
+  Terms (https://mediabank.ki.se/terms), in brief:
+    - Not for commercial purposes, i.e. promoting anything other than, or
+      by, Karolinska Institutet. This site is a KI research group page,
+      which is a KI context.
+    - Images may not be modified or digitally manipulated "in any way other
+      than to adjust size, crop, or colour attributes". Resizing is allowed;
+      recolouring or compositing them is not.
+    - The creator must be credited "with a by-line or equivalent (caption or
+      separate credit adjacent to the media)". Hence the credit line in each
+      figcaption on contact.html. Do not remove it.
+    - "A downloaded image is only to be used one time" - if these are reused
+      somewhere else, or if the site is substantially relaunched, download
+      them again, because the terms attached may have changed.
+
+  Other Neo press images by the same photographer, if a different view is
+  wanted: mediabank.ki.se/detail/5632 and /5634 (both interiors).
+
+  More images are available to KI staff after signing in with a KI ID;
+  those are free for KI use but restricted for third parties.
+
+Member portraits (thomas-guinebretiere.jpg, jacopo-polvere.jpg, baohui-zhu.jpg)
+  Taken from each person's KI profile page. Permission for use here has not
+  been confirmed - worth checking with the people pictured, or replacing
+  with photographs taken for the lab.

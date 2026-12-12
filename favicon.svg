@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Cassotta Lab">
+  <!-- One clone picked out of the field around it, on its own tile so it reads
+       against any browser chrome.
+
+       This is deliberately NOT the constellation that the header mark in
+       js/main.js draws. At 16px the constellation's links and its dot field
+       collapse into a smudge, so the favicon keeps the simpler figure: one
+       copper disc, five smaller satellites, nothing else. Changing the header
+       mark does not oblige you to change this one.
+
+       The satellites sit at uneven distances and angles by choice, not by
+       accident - a ring reads as a logo, a scatter reads as cells. Keep the
+       copper disc the largest thing here: at 16px it is the only element
+       carrying colour, and it is what makes the tab recognisable.
+
+       The colours are literal rather than var(--hot) and friends: a favicon is
+       rendered outside the page, where the custom properties on :root do not
+       exist. The media query is how it follows the system theme instead;
+       browsers that ignore it fall back to the light tile, as does the .ico. -->
+  <style>
+    .tile { fill: #f6f6f3 }
+    .dot  { fill: #10201f; opacity: .5 }
+    .hot  { fill: #c2663a }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #0a1414 }
+      .dot  { fill: #eaf2f0; opacity: .45 }
+      .hot  { fill: #e9915f }
+    }
+  </style>
+  <rect class="tile" width="40" height="40" rx="9"/>
+  <g class="dot">
+    <circle cx="10.65" cy="9.8" r="3.4"/><circle cx="23.4" cy="8.1" r="2.2"/><circle cx="31.05" cy="17.45" r="2.6"/>
+    <circle cx="10.65" cy="25.95" r="2.4"/><circle cx="25.1" cy="29.35" r="3"/>
+  </g>
+  <circle class="hot" cx="20" cy="20" r="6.4"/>
+</svg>
