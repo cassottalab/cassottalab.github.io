@@ -441,6 +441,9 @@ address { font-style: normal; }
 .site-footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: .88rem; color: var(--ink-2); margin-top: 40px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
 .site-footer a { color: var(--ink-2); }
+/* The copyright sits on its own line under the two footer columns: flex-basis
+   100% breaks the row, so it never competes with the contact links for space. */
+.site-footer .copyright { flex-basis: 100%; margin-top: 8px; font-size: .82rem; opacity: .8; }
 
 /* Reveal on scroll */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }

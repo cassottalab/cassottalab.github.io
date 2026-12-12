@@ -81,6 +81,10 @@
         <a href="https://x.com/cassottalab">@cassottalab</a> ·
         <a href="https://ki.se/en/research/research-areas-centres-and-networks/research-groups/antigen-specific-t-cell-repertoires-cassotta-lab">KI group page</a>
       </span>
+      <span class="copyright">
+        &copy; ${new Date().getFullYear()} Antonino Cassotta. Figures reproduced from published
+        papers are credited, with their licence, in the caption beside each one.
+      </span>
     </div>`;
   document.body.append(footer);
 
