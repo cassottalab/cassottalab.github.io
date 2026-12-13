@@ -366,6 +366,19 @@ figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .8rem; }
    here, so the attribute governs; set the attribute to half the file's width.
    height:auto then keeps the ratio and max-width:100% shrinks it on phones. */
 .figure-box.has-img img { max-width: 100%; height: auto; border-radius: 4px; }
+/* An x-axis title for a cropped figure whose own axis carries none. The box is
+   a grid with place-items:center, so this simply becomes a second centred row
+   under the image.
+
+   The colour is a literal, not var(--ink-2), and that is deliberate: .has-img
+   boxes are background:#fff in BOTH themes, because the figures are white-
+   background scans. --ink-2 flips to a pale grey in dark mode, which on that
+   permanent white would be nearly invisible. This is the light-mode value,
+   pinned. Anything else placed inside .has-img needs the same treatment. */
+.figure-box.has-img .axis-label {
+  margin: 2px 0 0; text-align: center;
+  font: 500 .78rem var(--mono); letter-spacing: .02em; color: #4a5c5a;
+}
 .figure-wide { max-width: 900px; margin: 0 auto; }
 .placeholder { color: var(--ink-2); font-size: .85rem; text-align: center; padding: 24px; border: 1.5px dashed var(--line); border-radius: var(--radius); }
 
