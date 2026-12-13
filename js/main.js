@@ -9,6 +9,22 @@
     ["join.html", "Join us"],
     ["contact.html", "Contact"],
   ];
+  // In-page sections offered as a submenu under a nav link. The numbering here
+  // is the page's own, so a section renumbered on the page has to be renumbered
+  // here too or the menu starts lying. The wording is allowed to differ a
+  // little where a menu reads better short ("02 - Epitope mapping" against the
+  // page's "02 - Mapping the epitope"); the number and the subject may not.
+  const SUBNAV = {
+    "research.html": [
+      ["#overview", "Overview"],
+      ["#repertoire", "01 \u00b7 T cell clones"],
+      ["#tcr", "02 \u00b7 TCR sequencing"],
+      ["#epitope", "03 \u00b7 Epitope mapping"],
+      ["#immunopeptidomics", "04 \u00b7 MHC immunopeptidomics"],
+      ["#therapies", "05 \u00b7 Immunotherapies"],
+      ["#projects", "Current projects"],
+    ],
+  };
   const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
   const LOGO = `
@@ -58,8 +74,18 @@
       </a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span aria-hidden="true">☰</span>Menu</button>
       <nav class="nav" id="nav" aria-label="Main">
-        ${PAGES.map(([href, label]) =>
-          `<a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+        ${PAGES.map(([href, label]) => {
+          const link = `<a href="${href}"${href === here ? ' aria-current="page"' : ""}>${label}</a>`;
+          const subs = SUBNAV[href];
+          if (!subs) return link;
+          // On the page itself the fragment has to stand alone: "research.html#x"
+          // from research.html still counts as a same-document jump in every
+          // current browser, but a bare hash is what guarantees it.
+          const base = href === here ? "" : href;
+          return `<span class="nav-item">${link}<span class="subnav">${
+            subs.map(([hash, l]) => `<a href="${base}${hash}">${l}</a>`).join("")
+          }</span></span>`;
+        }).join("")}
       </nav>
     </div>`;
   document.body.prepend(header);
@@ -69,6 +95,89 @@
     const open = nav.classList.toggle("open");
     btn.setAttribute("aria-expanded", open);
   });
+
+  // ---- Shrink the header once the page is scrolled ----
+  // The bar is sticky and 160px tall, which is a lot of screen to hold on to
+  // while someone is reading. Past a threshold the lockup drops to 60% and the
+  // bar closes up with it; scrolling back to the top restores it. All the
+  // animating is done in CSS - this only decides which of the two states we
+  // are in, so the scroll handler stays cheap.
+  //
+  // Two thresholds rather than one, and the gap between them is not a matter
+  // of taste. The header is position:sticky, so it sits in normal flow:
+  // shrinking it lifts every following pixel by the 56px it gave up, and the
+  // browser's scroll anchoring then moves scrollY to keep the view steady.
+  // If that movement can carry scrollY past the other threshold, the state
+  // flips back, which moves the page again, and the header flaps.
+  //
+  // So the dead band has to be comfortably WIDER than the height the toggle
+  // removes. 56px of movement against a 140px band (30 to 170) cannot reach
+  // across. An earlier 50/80 pair looked reasonable and oscillated, because
+  // its 30px band was narrower than the shift it caused. If the shrunk height
+  // ever changes, check this gap again.
+  //
+  // The class goes on <html>, not on the header: the anchor scroll-margin has
+  // to respond to this too, and a class on .site-header would not cascade out
+  // to the sections.
+  const SHRINK_AT = 170, GROW_AT = 30;
+  let shrunk = false, ticking = false;
+  const syncHeader = () => {
+    ticking = false;
+    const y = scrollY;
+    if (!shrunk && y > SHRINK_AT) shrunk = true;
+    else if (shrunk && y < GROW_AT) shrunk = false;
+    else return;
+    document.documentElement.classList.toggle("header-shrunk", shrunk);
+  };
+  addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(syncHeader); }
+  }, { passive: true });
+  // A reload can restore a scroll position well down the page, so settle the
+  // state before the first paint rather than waiting for a scroll that may
+  // never come.
+  syncHeader();
+  // Animating is switched on a beat after load rather than straight away. On a
+  // page opened at a #fragment, the landing sequence below is still correcting
+  // the scroll position for the first 220ms, and a header sliding 56px shut
+  // across that window pulls the target up out from under the jump that just
+  // placed it - the section ends up behind the bar rather than below it
+  // (measured: 11px behind, where it should sit 17px clear). Letting the first
+  // state settle without animation keeps the landing honest. Every toggle
+  // after this point - which is every one a reader actually causes - animates.
+  setTimeout(() => document.documentElement.classList.add("header-anim"), 400);
+
+  // ---- Land on #fragment correctly ----
+  // The header is injected here rather than written into each page, so when the
+  // browser first tried to honour a #fragment the document was 160px shorter
+  // at the top and the target was in the wrong place. Two other things can land
+  // after that first attempt and undo it: smooth scrolling abandoning the
+  // animation, and the browser restoring a remembered scroll position on a
+  // revisit. So the jump is re-asserted at three moments - now, on load, and
+  // once more a beat later - rather than relying on any single one of them.
+  // (An earlier version did this in requestAnimationFrame, which is throttled
+  // to a standstill while the tab is in the background, so it often never ran.)
+  //
+  // It is a jump, not a glide: you asked for a section, not a tour of
+  // everything above it. scrollIntoView honours the CSS scroll-margin-top, so
+  // the landing clears the sticky bar without that offset being repeated here.
+  // Every later in-page click needs none of this and is left to the browser.
+  if (location.hash.length > 1) {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (target) {
+      // Whoever scrolls first wins. Without this, the last re-assertion could
+      // yank the page back from wherever the reader had already got to.
+      let taken = false;
+      const theirs = () => { taken = true; };
+      addEventListener("wheel", theirs, { passive: true, once: true });
+      addEventListener("touchstart", theirs, { passive: true, once: true });
+      addEventListener("keydown", theirs, { once: true });
+      const jump = () => { if (!taken) target.scrollIntoView({ block: "start", behavior: "auto" }); };
+      jump();
+      addEventListener("load", jump);
+      setTimeout(jump, 220);
+    }
+  }
 
   // ---- Footer ----
   const footer = document.createElement("footer");

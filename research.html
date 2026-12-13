@@ -15,20 +15,190 @@
 </head>
 <body>
 <main>
-  <header class="page-head">
+  <header class="page-head" id="overview">
     <div class="wrap">
       <span class="eyebrow">Research</span>
       <h1>Mapping the human T cell repertoire, clone by clone</h1>
       <p class="lead">We map human T cell clones targeting tumor and self-antigens to elucidate the rules governing immunodominance, immunological memory, and immune tolerance across different human disease contexts, including cancer. Detailed analysis of patients' T cell repertoires lets us identify therapeutically relevant T cell receptors (TCRs) and epitopes, and leverage them to design new therapeutic approaches.</p>
+
+      <!-- The graphical abstract of the question itself, not of the method -
+           the method figures belong to the numbered sections below. It sits
+           inside .page-head rather than in a section of its own so the page's
+           plain/alt banding is not thrown out of step for every section after
+           it. Drawn as inline SVG for the same reason as the other figures
+           here: currentColor and the accent tokens let it follow light and
+           dark mode, which a placed bitmap could not.
+
+           The asymmetry of the two sides is deliberate and is the science: ONE
+           cell displays thousands of different peptides, while the receptor
+           side is a repertoire of billions of clones. Drawing both as matching
+           clouds would have been tidier and wrong.
+
+           The left half reads as a progression - folded proteins, processing,
+           peptides, the few that end up presented on MHC - so the membrane is
+           the end of a sequence rather than a wall with decorations on it.
+
+           The receptor is short on purpose, which fixes the whole middle of
+           the figure: a short TCR can only reach the cleft if the clone sits
+           almost against the membrane, so the engaged clone's position, the
+           glow and the crowd's left edge all follow from its length. Change
+           the length and those move with it. -->
+      <figure class="reveal figure-wide" style="max-width:100%; margin-top:36px">
+        <div class="figure-box has-svg">
+          <svg viewBox="0 0 880 300" role="img" aria-label="Two universes meeting. On the left, a cell in which folded intracellular proteins are processed into peptides, a few of which end up presented on MHC at the membrane - thousands of potential targets. On the right, a repertoire of T cell clones, each carrying its receptor as a pair of parallel chains. In the middle, one clone's receptor dimer meets one peptide-MHC complex. Below: immunogenicity requires natural antigen processing and MHC presentation, and an available T cell receptor.">
+            <g font-family="Inter, system-ui, sans-serif" fill="currentColor">
+              <g text-anchor="middle" font-size="12.5" opacity=".85">
+                <text x="220" y="22">A universe of intracellular proteins</text>
+                <text x="632" y="22">A universe of T cell clones</text>
+              </g>
+              <g text-anchor="middle" font-size="9.5" opacity=".5">
+                <text x="220" y="38">thousands of potential targets from intracellular proteins</text>
+                <text x="632" y="38">billions of T cell receptors</text>
+              </g>
+
+              <!-- The presenting cell, open on the right so its membrane is the
+                   left wall of the synapse. -->
+              <path d="M370 58 H100 a30 30 0 0 0 -30 30 V200 a30 30 0 0 0 30 30 H370 Z"
+                    fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/>
+
+              <!-- 1 - folded proteins. -->
+                <g transform="translate(88,95)" stroke="currentColor" stroke-opacity=".3">
+                  <circle r="10" fill="currentColor" fill-opacity=".05" stroke-width="1.5"/>
+                  <path d="M-7.5 -4 q7.5 4 13 -2.5 M-8 1.5 q6.5 6.5 14 -1 M-2.5 -9 q-3 9 1.5 16.5" fill="none" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(124,84)" stroke="currentColor" stroke-opacity=".3">
+                  <circle r="10" fill="currentColor" fill-opacity=".05" stroke-width="1.5"/>
+                  <path d="M-7.5 -4 q7.5 4 13 -2.5 M-8 1.5 q6.5 6.5 14 -1 M-2.5 -9 q-3 9 1.5 16.5" fill="none" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(86,140)" stroke="currentColor" stroke-opacity=".3">
+                  <circle r="10" fill="currentColor" fill-opacity=".05" stroke-width="1.5"/>
+                  <path d="M-7.5 -4 q7.5 4 13 -2.5 M-8 1.5 q6.5 6.5 14 -1 M-2.5 -9 q-3 9 1.5 16.5" fill="none" stroke-width="1.2"/>
+                </g>
+                <!-- The protein that carries the epitope. The skein is grey
+                     like every other: it is an ordinary self or tumour protein,
+                     and nothing about the whole molecule is special. Only the
+                     short copper stretch is - the piece antigen processing will
+                     liberate. It is the same copper as the free peptide, the
+                     peptide in the cleft and the clone that recognises it, so
+                     one sequence of events can be followed across the figure. -->
+                <g transform="translate(124,130)">
+                  <g stroke="currentColor" stroke-opacity=".3">
+                    <circle r="10" fill="currentColor" fill-opacity=".05" stroke-width="1.5"/>
+                    <path d="M-7.5 -4 q7.5 4 13 -2.5 M-8 1.5 q6.5 6.5 14 -1 M-2.5 -9 q-3 9 1.5 16.5" fill="none" stroke-width="1.2"/>
+                  </g>
+                  <path d="M-3.4 4.4 q2.9 1 5.7 -1" fill="none" stroke="var(--hot)" stroke-width="1.9" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(94,190)" stroke="currentColor" stroke-opacity=".3">
+                  <circle r="10" fill="currentColor" fill-opacity=".05" stroke-width="1.5"/>
+                  <path d="M-7.5 -4 q7.5 4 13 -2.5 M-8 1.5 q6.5 6.5 14 -1 M-2.5 -9 q-3 9 1.5 16.5" fill="none" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(128,184)" stroke="currentColor" stroke-opacity=".3">
+                  <circle r="10" fill="currentColor" fill-opacity=".05" stroke-width="1.5"/>
+                  <path d="M-7.5 -4 q7.5 4 13 -2.5 M-8 1.5 q6.5 6.5 14 -1 M-2.5 -9 q-3 9 1.5 16.5" fill="none" stroke-width="1.2"/>
+                </g>
+
+              <!-- 2 - processing. -->
+              <text x="178" y="139" text-anchor="middle" font-size="8.5" opacity=".45">antigen processing</text>
+              <path d="M152 151 H196" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <path d="M204 151 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".4"/>
+
+              <!-- 3 - the peptides they are cut into. -->
+              <g fill="none" stroke-width="1.8" stroke-linecap="round">
+                <g stroke="currentColor" stroke-opacity=".35">
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(222,92)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(258,82)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(292,95)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(240,118)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(222,185)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(258,177)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(292,188)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(240,68)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(276,105)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(222,160)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(312,170)"/>
+                  <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(262,208)"/>
+                </g>
+                <path d="M-9 0 q3 -5 6 0 t6 0" transform="translate(285,122)" stroke="var(--hot)" stroke-opacity=".9"/>
+              </g>
+
+              <!-- 4 - the few that get presented. -->
+              <text x="327" y="139" text-anchor="middle" font-size="8.5" opacity=".45">MHC presentation</text>
+              <path d="M306 151 H340" stroke="currentColor" stroke-opacity=".3" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <path d="M348 151 l-9 -4.5 v9 z" fill="currentColor" fill-opacity=".4"/>
+
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g transform="translate(370,80)" stroke="currentColor" stroke-opacity=".4" stroke-width="2">
+                  <path d="M0 0 h9 M9 -13 V13 M9 -13 h9 M9 13 h9"/>
+                  <path d="M15 -9 q6 4.5 0 9 t0 9"/>
+                </g>
+                <g transform="translate(370,115)" stroke="currentColor" stroke-opacity=".4" stroke-width="2">
+                  <path d="M0 0 h9 M9 -13 V13 M9 -13 h9 M9 13 h9"/>
+                  <path d="M15 -9 q6 4.5 0 9 t0 9"/>
+                </g>
+                <g transform="translate(370,187)" stroke="currentColor" stroke-opacity=".4" stroke-width="2">
+                  <path d="M0 0 h9 M9 -13 V13 M9 -13 h9 M9 13 h9"/>
+                  <path d="M15 -9 q6 4.5 0 9 t0 9"/>
+                </g>
+                <g transform="translate(370,222)" stroke="currentColor" stroke-opacity=".4" stroke-width="2">
+                  <path d="M0 0 h9 M9 -13 V13 M9 -13 h9 M9 13 h9"/>
+                  <path d="M15 -9 q6 4.5 0 9 t0 9"/>
+                </g>
+                <!-- The pairing that works. -->
+                <g transform="translate(370,151)" stroke="var(--hot)" stroke-width="2.4">
+                  <path d="M0 0 h9 M9 -13 V13 M9 -13 h9 M9 13 h9"/>
+                  <path d="M15 -9 q6 4.5 0 9 t0 9"/>
+                </g>
+              </g>
+
+              <circle cx="392" cy="151" r="16" fill="var(--hot)" fill-opacity=".13"/>
+
+              <!-- The engaged clone, almost against the membrane because its
+                   receptor is short. The TCR is a transmembrane dimer: two
+                   chains, not one. -->
+              <circle cx="433" cy="151" r="26" fill="var(--hot-soft)" stroke="var(--hot)" stroke-opacity=".85" stroke-width="2"/>
+              <path d="M407 145 H391 M407 157 H391"
+                    fill="none" stroke="var(--hot)" stroke-opacity=".9" stroke-width="3.2" stroke-linecap="round"/>
+
+              <!-- The rest of the repertoire, each clone with its receptor. -->
+              <g stroke="currentColor" stroke-opacity=".25" stroke-width="1.4" fill="currentColor" fill-opacity=".05">
+                <circle cx="500" cy="85" r="15"/> <circle cx="562" cy="78" r="15"/> <circle cx="624" cy="85" r="15"/> <circle cx="686" cy="78" r="15"/> <circle cx="748" cy="85" r="15"/> <circle cx="810" cy="78" r="15"/>
+                <circle cx="520" cy="135" r="15"/> <circle cx="582" cy="128" r="15"/> <circle cx="644" cy="135" r="15"/> <circle cx="768" cy="135" r="15"/> <circle cx="830" cy="128" r="15"/>
+                <circle cx="500" cy="185" r="15"/> <circle cx="562" cy="178" r="15"/> <circle cx="624" cy="185" r="15"/> <circle cx="686" cy="178" r="15"/> <circle cx="748" cy="185" r="15"/> <circle cx="810" cy="178" r="15"/>
+                <circle cx="560" cy="226" r="15"/> <circle cx="622" cy="219" r="15"/> <circle cx="684" cy="226" r="15"/> <circle cx="746" cy="219" r="15"/> <circle cx="808" cy="226" r="15"/>
+              </g>
+              <g stroke="currentColor" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round" fill="none">
+                <path d="M485 82 h-8 M485 88 h-8"/> <path d="M547 75 h-8 M547 81 h-8"/> <path d="M609 82 h-8 M609 88 h-8"/> <path d="M671 75 h-8 M671 81 h-8"/> <path d="M733 82 h-8 M733 88 h-8"/> <path d="M795 75 h-8 M795 81 h-8"/>
+                <path d="M505 132 h-8 M505 138 h-8"/> <path d="M567 125 h-8 M567 131 h-8"/> <path d="M629 132 h-8 M629 138 h-8"/> <path d="M753 132 h-8 M753 138 h-8"/> <path d="M815 125 h-8 M815 131 h-8"/>
+                <path d="M485 182 h-8 M485 188 h-8"/> <path d="M547 175 h-8 M547 181 h-8"/> <path d="M609 182 h-8 M609 188 h-8"/> <path d="M671 175 h-8 M671 181 h-8"/> <path d="M733 182 h-8 M733 188 h-8"/> <path d="M795 175 h-8 M795 181 h-8"/>
+                <path d="M545 223 h-8 M545 229 h-8"/> <path d="M607 216 h-8 M607 222 h-8"/> <path d="M669 223 h-8 M669 229 h-8"/> <path d="M731 216 h-8 M731 222 h-8"/> <path d="M793 223 h-8 M793 229 h-8"/>
+              </g>
+
+              <g transform="translate(706,128)" fill="var(--hot-soft)" stroke="var(--hot)" stroke-opacity=".8">
+                <circle r="15" stroke-width="1.8"/>
+                <path d="M-15 -3 h-8 M-15 3 h-8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+
+              <g text-anchor="middle">
+                <text x="462" y="216" font-size="11.5" font-weight="600" fill="var(--hot)">TCR&ndash;pMHC</text>
+                <text x="462" y="231" font-size="9.5" opacity=".5">antigen-specific recognition</text>
+              </g>
+
+              <path d="M150 256 H730" stroke="currentColor" stroke-opacity=".15"/>
+              <text x="440" y="279" text-anchor="middle" font-size="12.5" opacity=".85">Immunogenicity requires natural antigen processing and MHC presentation &mdash; <tspan fill="var(--hot)" font-weight="600">and</tspan> an available TCR</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Two universes. One is the set of intracellular proteins a cell degrades into peptides and displays on the Major Histocompatibility Complex (MHC) &mdash; thousands of potential targets. The other is the T cell receptor repertoire, billions of clones. A target is immunogenic only where the two meet: the peptide must be naturally processed and presented, <em>and</em> a T cell bearing a receptor that fits it must exist. Those pairs are what we look for.</figcaption>
+      </figure>
     </div>
   </header>
 
-  <section>
+  <section id="repertoire">
     <div class="wrap">
       <div class="reveal section-intro">
-        <span class="eyebrow">01 · Repertoire</span>
+        <span class="eyebrow">01 · T cell clones</span>
         <h2>Start with everything the patient can make</h2>
-        <p>A single person carries billions of different T cell receptors. Which of them see a tumour, a drug or the body's own tissue cannot be guessed from the sequence. So we use high-throughput in vitro assays to read the response instead: functional screening of T cell clones determines experimentally what each receptor recognises, rather than predicting it.</p>
+        <p>A single person carries billions of different T cell receptors. Which of them see a tumour, a pathogen or the body's own tissue cannot be guessed (yet!) from the sequence. So we use high-throughput in vitro assays to read the response instead: functional screening of T cell clones determines experimentally what each receptor recognises, rather than predicting it.</p>
         <p>We have optimized sensitive target-agnostic screening methods for the high-throughput isolation of antigen-specific T cells recognizing naturally processed peptides from patients.</p>
         <p class="cite">Cassotta et al., <a href="https://www.nature.com/articles/s41591-019-0568-2"><em>Nature Medicine</em> 2019</a> · PMID: 31501610</p>
       </div>
@@ -140,30 +310,60 @@
             </g>
           </svg>
         </div>
-        <figcaption>Clonal analysis of antigen specificity. Antigen-specific T cells are a sliver of the memory repertoire, so they are enriched on their response to antigen before their receptors are sequenced. Cloning at limiting dilution — 0.5 cells per well, which leaves most wells empty — means each clone grows from one cell and carries one receptor, whose specificity and function can then be tested on its own.</figcaption>
+        <figcaption>Clonal analysis of antigen specificity. T cells specific to any given antigen are rare, so we enrich them on their response to antigen before their receptors are sequenced. Cloning at limiting dilution — 0.5 cells per well, which leaves most wells empty — means each clone grows from one cell and carries one receptor, whose specificity and function can then be tested on its own.</figcaption>
       </figure>
-      <figure class="reveal figure-wide" style="max-width:100%">
+    </div>
+  </section>
+
+  <section class="alt" id="tcr">
+    <div class="wrap">
+      <div class="reveal section-intro">
+        <span class="eyebrow">02 · Sequence the T cell receptor</span>
+        <h2>Every clone carries its own barcode</h2>
+        <p>T cells specific to any given antigen are rare, so we enrich them on their response to antigen before their receptors are sequenced. We read those receptors either in bulk, across a whole responding population, or at the clonal level, where every sequence belongs to one clone grown from one cell.</p>
+        <p>A receptor sequence is a unique molecular barcode for a T cell clone. Once it has been read, we track that same clone across different T cell compartments, or across time, to measure the clonal expansion, heterogeneity and persistence of antigen-specific T cell clones <em>ex vivo</em>.</p>
+      </div>
+      <figure class="reveal figure-wide" style="max-width:600px">
         <div class="figure-box has-img">
-          <img src="images/figures/crop-repertoire.jpg" width="759" height="218" loading="lazy"
-               alt="456 T cell clones plotted along the influenza H1 haemagglutinin sequence; almost all of them stack over a single region near residue 425.">
+          <img src="images/figures/crop-overlap.jpg" width="557" height="212" loading="lazy"
+               alt="Three scatter plots for one patient, comparing clonotype frequencies between central memory, effector memory and circulating T follicular helper cells; each plot is annotated with the number of clonotypes shared between the two subsets.">
         </div>
-        <figcaption>456 T cell clones from one donor, mapped along a whole influenza protein. Nearly all of them read the same short stretch — that is immunodominance.<br>
-          <span class="cite">Cassotta et al., <a href="https://doi.org/10.1084/jem.20200206"><em>J Exp Med</em> 2020</a>, Fig. 1D. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        <figcaption>The same SARS-CoV-2 Spike-specific T cell clones turn up across different memory T cell compartments. Each point is one clonotype, plotted by its frequency in two subsets at once; the number counts those shared between them.<br>
+          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 1C. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        </figcaption>
+      </figure>
+      <figure class="reveal figure-wide" style="max-width:790px; margin-top:2.6rem">
+        <div class="figure-box has-img">
+          <img src="images/figures/crop-fig3ab.jpg" width="742" height="297" loading="lazy"
+               alt="Left: a pie chart of the receptor V gene usage across 329 T cell clones responding to one epitope. Right: twenty-five donut charts, one per patient, each divided into that patient's responding clones; some show a handful of segments, others dozens.">
+        </div>
+        <figcaption>One epitope, 329 T cell clones, 25 patients. The pie shows which receptor V genes those clones use; each ring is one patient's own clonal response to the same short stretch of protein. Different people reach the same target with very different TCR repertoires.<br>
+          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 3A–B. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap split flip">
-      <div class="reveal">
-        <span class="eyebrow">02 · Clone → 03 · Epitope</span>
-        <h2>Read the receptor, then find the peptide it recognises</h2>
-        <p>Once a responding clone is in hand, we sequence its receptor and work out the exact peptide it recognises and which MHC molecule presents it. We have built pipelines for in-depth characterization of TCR sequences, cognate epitopes, and MHC restriction.</p>
-        <p>Truncating the peptide one residue at a time shows where recognition starts and stops: the shortest stretch that still works is the epitope.</p>
+  <section id="epitope">
+    <div class="wrap">
+      <div class="reveal section-intro">
+        <span class="eyebrow">03 · Mapping the epitope</span>
+        <h2>Find the peptide that receptor recognises</h2>
+        <p>With the receptor sequence in hand, the question becomes which peptide it recognises, and which MHC molecule presents it. We have built pipelines for in-depth characterization of TCR sequences, cognate epitopes, and MHC restriction.</p>
+        <p>We use overlapping peptides to scan the entire protein sequence systematically and find the candidate region, then narrow that region to its core by truncating the peptide one residue at a time.</p>
+        <p>The shortest stretch that still triggers a T cell response, in the context of a given MHC allele, is the cognate epitope.</p>
         <p class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://www.science.org/doi/10.1126/science.abg8985"><em>Science</em> 2021</a> · PMID: 34006597</p>
       </div>
-      <figure class="reveal">
+      <figure class="reveal figure-wide" style="max-width:100%">
+        <div class="figure-box has-img">
+          <img src="images/figures/crop-repertoire.jpg" width="759" height="218" loading="lazy"
+               alt="456 T cell clones plotted along the influenza H1 haemagglutinin sequence; almost all of them stack over a single region near residue 425.">
+        </div>
+        <figcaption>Epitope mapping with overlapping peptides: 456 T cell clones from one donor, scanned along a whole influenza protein. Nearly all of them read the same short stretch — that is immunodominance.<br>
+          <span class="cite">Cassotta et al., <a href="https://doi.org/10.1084/jem.20200206"><em>J Exp Med</em> 2020</a>, Fig. 1D. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+        </figcaption>
+      </figure>
+      <figure class="reveal figure-wide" style="max-width:330px; margin-top:2.6rem">
         <div class="figure-box has-img">
           <img src="images/figures/crop-epitope.jpg" width="260" height="288" loading="lazy"
                alt="A series of peptides from the SARS-CoV-2 spike region 346 to 365, each one residue shorter, with the response dropping away once the core is cut.">
@@ -175,35 +375,12 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <figure class="reveal figure-wide" style="max-width:790px">
-        <div class="figure-box has-img">
-          <img src="images/figures/crop-fig3ab.jpg" width="742" height="297" loading="lazy"
-               alt="Left: a pie chart of the receptor V gene usage across 329 T cell clones responding to one epitope. Right: twenty-five donut charts, one per patient, each divided into that patient's responding clones; some show a handful of segments, others dozens.">
-        </div>
-        <figcaption>One epitope, 329 T cell clones, 25 patients. The pie shows which receptor V genes those clones use; each ring is one patient's own clonal response to the same short stretch of protein. Different people reach the same target with very different repertoires.<br>
-          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 3A–B. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
-        </figcaption>
-      </figure>
-      <figure class="reveal figure-wide" style="max-width:600px; margin-top:2.6rem">
-        <div class="figure-box has-img">
-          <img src="images/figures/crop-overlap.jpg" width="557" height="212" loading="lazy"
-               alt="Three scatter plots for one patient, comparing clonotype frequencies between central memory, effector memory and circulating T follicular helper cells; each plot is annotated with the number of clonotypes shared between the two subsets.">
-        </div>
-        <figcaption>The same responding clones turn up across memory compartments. Each point is one clonotype, plotted by its frequency in two subsets at once; the number counts those shared between them.<br>
-          <span class="cite">Low, …, Sallusto*, Cassotta*, <a href="https://doi.org/10.1126/science.abg8985"><em>Science</em> 2021</a>, Fig. 1C. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="alt">
+  <section class="alt" id="immunopeptidomics">
     <div class="wrap">
       <div class="section-intro reveal">
-        <span class="eyebrow">04 · Target identification · MHC immunopeptidomics</span>
-        <h2>Ask the target cell which peptides are actually naturally presented on MHC</h2>
-        <p>We have algorithms to effectively predict peptide binding to MHC. However, not all potential binders are indeed generated during natural antigen processing and presented on the surface of antigen-presenting cells. Mass spectrometry-based immunopeptidomics takes the opposite route. MHC molecules are purified straight from the cell and the peptides bound to them are identified by mass spectrometry, so what comes out is the set of naturally processed peptides that is exposed to the immune system.</p>
+        <span class="eyebrow">04 · MHC immunopeptidomics</span>
+        <h2>Finding new targets via MHC immunopeptidomics</h2>
+        <p>Current algorithms can effectively predict peptide binding to MHC. However, not all potential binders are indeed generated during natural antigen processing and presented on the surface of antigen-presenting cells. Mass spectrometry-based immunopeptidomics takes the opposite route. MHC molecules are purified straight from the cell and the peptides bound to them are identified by mass spectrometry, so what comes out is the set of naturally processed peptides that is exposed to the immune system.</p>
         <p>MHC class I and class II complexes are captured by immunoaffinity chromatography, their peptides eluted, separated by reversed-phase chromatography and identified by LC–MS/MS. The two classes give characteristically different ligands: class I a tight distribution around 8–11 residues, set by its closed binding groove, class II a broader one centred near 13–17, because its groove is open at both ends.</p>
         <p>Identified peptides then inform our T cell screening campaigns. Being processed and presented on MHC is necessary but not sufficient for immunogenicity: the latter depends on the availability of cognate T cells. Having identified the set of potential targets that are naturally processed, we go to the next step — testing their potential immunogenicity by screening the patient's endogenous T cell repertoire. We screen against real ligands, instead of predicted ones.</p>
         <p class="cite">Cassotta et al., <a href="https://www.nature.com/articles/s41591-019-0568-2"><em>Nature Medicine</em> 2019</a> · PMID: 31501610 — Cassotta et al., <a href="https://doi.org/10.1084/jem.20200206"><em>J Exp Med</em> 2020</a> · PMID: 32640466</p>
@@ -353,12 +530,12 @@
     </div>
   </section>
 
-  <section>
+  <section id="therapies">
     <div class="wrap">
       <div class="section-intro reveal">
-        <span class="eyebrow">05 · New immunotherapies</span>
+        <span class="eyebrow">05 · Immunotherapies</span>
         <h2>From receptor to therapy</h2>
-        <p>Learning from nature, we aim to unleash the full potential of the immune system to shape the future of immunotherapy. TCRs isolated from patients are engrafted into T cells, NK cells and γδ-T cells by precise genome editing, creating cells that recognise the tumour through the TCR and resist escape by MHC loss. The same map of myeloma antigens points the other way as well: epitopes we find to be naturally presented and genuinely immunogenic are the ones worth putting into a vaccine. On that basis we are developing personalized vaccine-based immunotherapies for multiple myeloma, designed to mobilise a patient's own T cells against their tumour.</p>
+        <p>Learning from nature, we aim to unleash the full potential of the immune system to shape the future of immunotherapy. TCRs isolated from patients are engrafted into T cells, NK cells and γδ-T cells by precise genome editing, creating cells that recognise the tumour through the TCR and resist escape by MHC loss. In parallel, the set of myeloma-specific antigens points to another way: epitopes we find to be naturally presented and genuinely immunogenic are the ones worth putting into a vaccine. On that basis we are developing personalized vaccine-based immunotherapies for multiple myeloma, designed to mobilise a patient's own T cells against their tumour.</p>
         <a class="btn ghost" href="funding.html">Funded projects →</a>
       </div>
       <figure class="reveal figure-wide" style="max-width:100%">
@@ -444,7 +621,7 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section class="alt" id="projects">
     <div class="wrap">
       <div class="section-intro reveal">
         <span class="eyebrow">Current projects</span>

@@ -87,6 +87,25 @@ p { margin: 0 0 1em; }
 }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }
 .nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+/* A nav link's in-page sections, as a menu hanging under it. Hover and
+   focus-within both open it, and both are needed: the parent is a link to the
+   page, not a toggle, so there is no click to hook - and hover alone would put
+   the sections out of reach of the keyboard. focus-within fires as soon as the
+   parent link itself takes focus, which is what lets Tab reach inside at all;
+   a closed menu is visibility:hidden and so holds no tab stops. */
+.nav-item { position: relative; display: inline-flex; }
+.subnav {
+  position: absolute; top: 100%; left: 0; min-width: 238px;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 14px 30px -20px rgba(0, 0, 0, .55);
+  opacity: 0; visibility: hidden; transform: translateY(-5px);
+  transition: opacity .14s ease, transform .14s ease, visibility .14s;
+}
+.nav-item:hover .subnav,
+.nav-item:focus-within .subnav { opacity: 1; visibility: visible; transform: none; }
+.subnav a { font-size: .87rem; border-radius: 8px; padding: 7px 10px; }
+
 /* The glyph is hidden from screen readers in the markup and the word beside it
    is not announced either, because aria-label wins over the content - that
    label is deliberately "Open menu" so it still says what the button does. */
@@ -108,6 +127,56 @@ p { margin: 0 0 1em; }
   }
   .nav.open { display: flex; }
   .nav a { border-radius: 10px; padding: 12px; }
+  /* No hover on a touch screen, so the submenu is simply always open here,
+     indented under its page rather than floating over it. */
+  .nav-item { display: block; }
+  .subnav {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    min-width: 0; padding: 0 0 0 12px; margin: 0 0 4px 12px;
+    background: none; border: 0; border-left: 1px solid var(--line);
+    border-radius: 0; box-shadow: none; transition: none;
+  }
+  .subnav a { font-size: .88rem; padding: 9px 12px; }
+}
+
+/* Anchored sections have to clear the sticky header, which is 160px tall and
+   steps down with it on narrow screens - without this the heading you jump to
+   sits behind the bar. Keep these in step with .site-header .wrap's height. */
+:is(section, header)[id] { scroll-margin-top: 178px; }
+@media (max-width: 720px) { :is(section, header)[id] { scroll-margin-top: 156px; } }
+@media (max-width: 360px) { :is(section, header)[id] { scroll-margin-top: 132px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ---------- Header shrinking on scroll ---------- */
+/* Once the page is scrolled the lockup drops to 60% (133px -> 80px) and the
+   bar closes up with it, so the sticky header stops taking 160px of screen
+   from someone who is reading. js/main.js puts .header-shrunk on <html> past
+   a scroll threshold; everything below is the animation and the new sizes.
+
+   Desktop only, as asked. Under 1081px the nav is already a menu button and
+   the bar is 140px or 116px - small enough that shrinking it again would cost
+   legibility for very little screen.
+
+   The tagline stays. The lockup text is only about 59px tall, so at 104px it
+   is the 80px mark that sets the height, not the text; hiding the subtitle
+   the way the phone layout does would buy nothing here. */
+@media (min-width: 1081px) {
+  :root.header-anim .site-header .wrap { transition: height .28s ease; }
+  :root.header-anim .brand-mark { transition: width .28s ease, height .28s ease; }
+  :root.header-shrunk .site-header .wrap { height: 104px; }
+  :root.header-shrunk .brand-mark { width: 80px; height: 80px; }
+  /* The jump target has to clear the bar at whatever height it is now, or an
+     anchor followed while scrolled lands 56px lower than it should. 104 + 18,
+     matching the 160 + 18 above. */
+  :root.header-shrunk :is(section, header)[id] { scroll-margin-top: 122px; }
+}
+/* Someone who has asked for less motion gets the smaller header, just without
+   watching it happen. */
+/* Matching the selectors above, not just .site-header - a plainer selector
+   would lose to them and the header would animate anyway. */
+@media (prefers-reduced-motion: reduce) {
+  :root.header-anim .site-header .wrap,
+  :root.header-anim .brand-mark { transition: none; }
 }
 /* On a phone the lockup has to give way to the menu button: the tagline goes
    first, then the institute drops to its own line, since the full title plus
@@ -199,7 +268,42 @@ section + section { border-top: 1px solid var(--line); }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 24px; position: relative;
 }
-.step .num { font: 600 .74rem/1 var(--mono); letter-spacing: .1em; color: var(--hot); text-transform: uppercase; }
+/* Each card is a link into the matching section of the research page, so the
+   whole card is the target rather than a small "read more" tucked in a corner.
+   display:block is load-bearing: an <a> is inline by default and would ignore
+   the 24px padding vertically. color:inherit is too - without it the link
+   colour would repaint every card's heading and body text.
+
+   The transition list repeats .reveal's own opacity and transform timings
+   rather than just naming the hover properties. a.step (0,1,1) outranks
+   .reveal (0,1,0), so a shorter list here would REPLACE the reveal
+   transition and the scroll-in animation would snap instead of fade.
+
+   The hover itself deliberately moves neither opacity nor transform: .reveal
+   animates both from 0 / translateY(14px) as the card scrolls in, and a hover
+   rule on the same properties fights that animation halfway through. Border,
+   surface and a soft shadow carry the same signal with nothing to collide. */
+a.step {
+  display: block; color: inherit; text-decoration: none;
+  transition: opacity .6s ease, transform .6s ease, border-color .18s ease,
+              background-color .18s ease, box-shadow .18s ease;
+}
+a.step:hover, a.step:focus-visible {
+  border-color: var(--hot); background: var(--surface-2);
+  box-shadow: 0 12px 26px -20px rgba(0, 0, 0, .55);
+}
+a.step:hover h3, a.step:focus-visible h3 { color: var(--hot); }
+a.step:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+.step .num { display: block; font: 600 .74rem/1.3 var(--mono); letter-spacing: .1em; color: var(--hot); text-transform: uppercase; }
+/* Two of the five labels need a second line at the 200px column width
+   ("02 · T cell receptor", "04 · MHC peptidomics") while the other three fit
+   on one. Left to size themselves, those two push their card's heading a line
+   below the rest and the row loses its shared baseline. Reserving two lines on
+   every label keeps all five headings level whether or not a label uses the
+   second line. Only while the cards share a row: under 541px .steps is a
+   single column, so there is no baseline to hold and the reserved line would
+   just be a gap. Re-check this if a label is renamed longer again. */
+@media (min-width: 541px) { .step .num { min-height: 2.6em; } }
 .step h3 { margin: .7rem 0 .4rem; }
 .step p { font-size: .95rem; color: var(--ink-2); margin: 0; }
 /* display:block is load-bearing, not tidying: an <svg> is inline by default,

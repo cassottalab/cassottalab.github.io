@@ -39,33 +39,53 @@
       <div class="section-intro reveal">
         <span class="eyebrow">How we work</span>
         <h2>From the whole repertoire down to the T cell clones that matter</h2>
-        <p class="lead">Every project follows the same path: start with everything a patient's immune system can make, and end with the one clone worth building a therapy on.</p>
+        <p class="lead">Every project follows the same path: we observe the naturally occurring endogenous repertoire, and prioritise the epitopes and T cell receptors worth building new therapies on.</p>
       </div>
       <div class="steps">
-        <div class="step reveal">
-          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true"><g fill="currentColor" opacity=".35">
-            <circle cx="8" cy="10" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="14" cy="44" r="3"/><circle cx="36" cy="12" r="3"/><circle cx="44" cy="38" r="3"/><circle cx="58" cy="22" r="3"/><circle cx="66" cy="46" r="3"/><circle cx="78" cy="8" r="3"/><circle cx="86" cy="30" r="3"/><circle cx="100" cy="16" r="3"/><circle cx="108" cy="42" r="3"/><circle cx="30" cy="48" r="3"/><circle cx="94" cy="50" r="3"/></g></svg>
-          <span class="num">01 · Repertoire</span>
-          <h3>Billions of clones</h3>
-          <p>Each of us contains a repertoire of billions of T cells, each carrying their own T cell receptor, each reactive to a different target.</p>
-        </div>
-        <div class="step reveal">
+        <!-- 01 merges what used to be two cards, "Repertoire" and "Clone".
+             The research page treats the whole move from billions of receptors
+             down to an isolated clone as a single step, and the two pages have
+             to number the same pipeline the same way. It keeps the old 02
+             graphic - a few dots standing out of many - because that is the
+             step in one image. Renumber here and on the research page together. -->
+        <a class="step reveal" href="research.html#repertoire">
           <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true"><g fill="currentColor" opacity=".2">
             <circle cx="8" cy="10" r="3"/><circle cx="22" cy="28" r="3"/><circle cx="14" cy="44" r="3"/><circle cx="44" cy="38" r="3"/><circle cx="66" cy="46" r="3"/><circle cx="78" cy="8" r="3"/><circle cx="100" cy="16" r="3"/><circle cx="108" cy="42" r="3"/></g>
             <g fill="var(--hot)"><circle cx="36" cy="14" r="5"/><circle cx="60" cy="24" r="5"/><circle cx="88" cy="32" r="5"/></g></svg>
-          <span class="num">02 · Clone</span>
+          <span class="num">01 · T cell clones</span>
           <h3>The ones that respond</h3>
-          <p>Target-agnostic screening isolates the T cells that react to what is actually presented by the target antigen-presenting cells.</p>
-        </div>
-        <div class="step reveal">
+          <p>Each of us carries billions of T cells, each with its own receptor. We isolate the few T cell clones reactive to what the target cell actually presents.</p>
+        </a>
+        <a class="step reveal" href="research.html#tcr">
+          <!-- A barcode, for the receptor sequence that names a clone. Three
+               bars in the accent, matching the handful picked out of the field
+               in 01: the same clones, now readable. -->
+          <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true">
+            <g fill="currentColor" opacity=".3">
+              <rect x="6" y="12" width="3" height="30" rx="1.5"/><rect x="13" y="12" width="5" height="30" rx="2"/>
+              <rect x="22" y="12" width="2" height="30" rx="1"/><rect x="28" y="12" width="4" height="30" rx="2"/>
+              <rect x="52" y="12" width="3" height="30" rx="1.5"/><rect x="59" y="12" width="2" height="30" rx="1"/>
+              <rect x="65" y="12" width="5" height="30" rx="2"/><rect x="88" y="12" width="3" height="30" rx="1.5"/>
+              <rect x="95" y="12" width="4" height="30" rx="2"/><rect x="103" y="12" width="2" height="30" rx="1"/>
+              <rect x="109" y="12" width="4" height="30" rx="2"/>
+            </g>
+            <g fill="var(--hot)">
+              <rect x="37" y="8" width="4" height="38" rx="2"/><rect x="44" y="8" width="3" height="38" rx="1.5"/>
+              <rect x="76" y="8" width="5" height="38" rx="2.5"/>
+            </g></svg>
+          <span class="num">02 · T cell receptor</span>
+          <h3>A barcode per clone</h3>
+          <p>Sequencing the T cell receptor, in bulk or clone by clone, gives every clone a unique molecular barcode we can track across compartments and over time.</p>
+        </a>
+        <a class="step reveal" href="research.html#epitope">
           <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2">
             <rect x="4" y="20" width="12" height="14" rx="3"/><rect x="20" y="20" width="12" height="14" rx="3"/><rect x="84" y="20" width="12" height="14" rx="3"/><rect x="100" y="20" width="12" height="14" rx="3"/></g>
             <g fill="var(--hot)"><rect x="36" y="20" width="12" height="14" rx="3"/><rect x="52" y="20" width="12" height="14" rx="3"/><rect x="68" y="20" width="12" height="14" rx="3"/></g></svg>
           <span class="num">03 · Epitope</span>
           <h3>A single stretch</h3>
-          <p>Sequencing the receptor and mapping its epitope shows exactly which peptide it reads, on which MHC.</p>
-        </div>
-        <div class="step reveal">
+          <p>To identify the cognate epitope, we screen T cell clones with overlapping peptides, narrowing down the peptide and its MHC restriction.</p>
+        </a>
+        <a class="step reveal" href="research.html#immunopeptidomics">
           <!-- A mass spectrum: the peaks that are actually measured stand out in
                the accent, the rest of the trace sits back. Same idea as the
                stage-03 panel of the immunopeptidomics schematic on the research
@@ -79,20 +99,20 @@
             <g stroke="var(--hot)" stroke-width="3" stroke-linecap="round">
               <path d="M34 46 V16"/><path d="M50 46 V8"/><path d="M82 46 V12"/>
             </g></svg>
-          <span class="num">04 · Target</span>
+          <span class="num">04 · MHC peptidomics</span>
           <h3>What the cell really shows</h3>
-          <p>Mass spectrometry reads the peptides genuinely presented on MHC, so screening tests real ligands rather than predicted ones.</p>
-        </div>
-        <div class="step reveal">
+          <p>We measure naturally processed and genuinely MHC-presented peptides using mass spectrometry, to inform our target discovery campaigns.</p>
+        </a>
+        <a class="step reveal" href="research.html#therapies">
           <svg class="step-viz" viewBox="0 0 120 54" aria-hidden="true">
             <circle cx="40" cy="27" r="18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
             <path d="M40 9 v-6 M40 45 v6 M22 27 h-6 M58 27 h6" stroke="var(--hot)" stroke-width="3" stroke-linecap="round"/>
             <circle cx="40" cy="27" r="6" fill="var(--hot)"/>
             <circle cx="92" cy="27" r="14" fill="currentColor" opacity=".15"/><path d="M80 18 l24 18 M104 18 l-24 18" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/></svg>
-          <span class="num">05 · Therapy</span>
+          <span class="num">05 · Immunotherapies</span>
           <h3>Design novel therapies</h3>
           <p>The receptor is engineered into cells that recognise and kill the tumour, and the target it reads is formulated into a therapeutic vaccine.</p>
-        </div>
+        </a>
       </div>
     </div>
   </section>
