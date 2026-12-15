@@ -538,6 +538,11 @@ details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; ma
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+/* The contact cards' tags take the accent, matching the CONTACT eyebrow above
+   them. Scoped to this grid on purpose: .card .tag is shared with the funding
+   cards on the home page and the project cards on the research page, and those
+   are meant to stay quiet. */
+.contact-grid .tag { color: var(--hot); }
 address { font-style: normal; }
 
 /* Map embed. An iframe has no intrinsic size, so without an aspect ratio here
