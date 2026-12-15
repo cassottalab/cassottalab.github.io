@@ -121,9 +121,28 @@ p { margin: 0 0 1em; }
    the screen still looks like a desktop. */
 @media (max-width: 1080px) {
   .menu-btn { display: inline-flex; }
+  /* The open menu has to scroll on its own. It is absolutely positioned inside
+     a sticky header, so it does not move when the page behind it scrolls -
+     without a height limit anything past the bottom of the screen simply
+     cannot be reached. Measured on a 375x667 phone before this was added: the
+     menu ran 146px past the viewport and People, Join us and Contact were
+     unreachable. The Research submenu made it far taller, which is what
+     brought this out.
+
+     dvh, not vh: on iOS Safari 100vh is the viewport with the toolbars hidden,
+     so `100vh - 140px` still overflows whenever the address bar is showing -
+     which is most of the time, and exactly the case being fixed. dvh tracks
+     the viewport as it actually is. The vh line before it is the fallback for
+     browsers without dvh, where the old behaviour is no worse than it was.
+
+     The max-height subtracts the header height, which is what `top` is set to,
+     so these move together - see the three breakpoints below. */
   .nav {
     display: none; position: absolute; top: 160px; left: 0; right: 0; flex-direction: column;
     background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 16px;
+    max-height: calc(100vh - 160px);
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto; overscroll-behavior: contain;
   }
   .nav.open { display: flex; }
   .nav a { border-radius: 10px; padding: 12px; }
@@ -188,7 +207,7 @@ p { margin: 0 0 1em; }
    or the two institute lines are clipped. */
 @media (max-width: 720px) {
   .site-header .wrap { height: 140px; }
-  .nav { top: 140px; }
+  .nav { top: 140px; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); }
   .brand { gap: 14px; }
   .brand-mark { width: 108px; height: 108px; }
   .brand-name { font-size: 1.66rem; }
@@ -214,7 +233,7 @@ p { margin: 0 0 1em; }
    320px if either changes. */
 @media (max-width: 360px) {
   .site-header .wrap { height: 116px; }
-  .nav { top: 116px; }
+  .nav { top: 116px; max-height: calc(100vh - 116px); max-height: calc(100dvh - 116px); }
   .brand-mark { width: 64px; height: 64px; }
   .brand-name { font-size: 1.12rem; }
   .brand-at { font-size: .84rem; }
