@@ -104,6 +104,61 @@
           <p class="interests"><span class="k">Interests</span>Early-life immune development; antigen-specific T cell responses.</p>
           <p class="email"><a href="mailto:baohui.zhu@ki.se">baohui.zhu@ki.se</a></p>
         </div>
+        <!-- Gaia and Julia, added 18 December 2026. Two things the other
+             member cards have that these two still lack, both waiting on
+             information rather than on a decision: a KI e-mail, which is the
+             <p class="email"> last in each card above, and a KI profile URL,
+             which wraps the name in an <a> the way the three cards above do.
+             Neither was invented to fill the gap.
+
+             Placed after Baohui and before the open-position card, so the order
+             stays "who joined when" and the vacancy stays last. Five members
+             plus the vacancy fill two rows of three exactly. -->
+        <div class="member reveal">
+          <!-- 526x647, which covers the 277px frame at just under 2x, so it
+               holds up on a retina screen. This replaced a 236x295 version that
+               had to be upscaled and looked soft.
+
+               The PNG has an alpha channel but nothing in it is actually
+               transparent - the background is a flat grey, rgb(230,230,230),
+               that happens to sit very close to --surface-2 in light mode and so
+               blends into the card; in dark mode it stays a pale square. A
+               genuinely transparent cutout would follow both themes. -->
+          <div class="portrait"><img src="images/gaia-fortunato.png" alt="Gaia Fortunato" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder',textContent:'Photo'}))"></div>
+          <h3>Gaia Fortunato</h3>
+          <ul class="timeline cv">
+            <li class="role">Research internship &middot; Erasmus+ traineeship</li>
+            <li><span class="k">MSc</span>Cell Biology and Technology, Sapienza University of Rome &mdash; Istituto Superiore di Sanit&agrave;</li>
+            <li><span class="k">BSc</span>Biological Sciences, University of Salerno</li>
+          </ul>
+          <p class="interests"><span class="k">Interests</span>Immunology; immune responses to pathogens and tumours; cellular crosstalk and extracellular vesicle signalling; advanced in vitro models.</p>
+        </div>
+        <div class="member reveal">
+          <!-- --focus is pinned to the top of the image (0%), not nudged like
+               Baohui's 53%, and that is the whole available range rather than a
+               taste decision. The file is 1782x2000, so once it is scaled to
+               fill a square box only about 34px of its height is surplus; 0%
+               spends all of that cropping the sweater instead of the hair,
+               which is as far down as the face can be moved. Centring the eyes
+               exactly would need a tighter crop of the source file, not CSS.
+
+               A .webp, where the other portraits are .jpg. It was supplied in
+               that format and there is no webp decoder on this machine, so it is
+               served as it arrived rather than re-encoded through a lossy
+               conversion. Every current browser reads webp; the onerror
+               fallback below covers anything that does not. -->
+          <div class="portrait"><img src="images/julia-hoffmann.webp" alt="Julia Hoffmann" style="--focus: 50% 0%" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder',textContent:'Photo'}))"></div>
+          <h3>Julia Hoffmann</h3>
+          <ul class="timeline cv">
+            <li class="role">Bachelor student</li>
+            <!-- Two separate bachelor's degrees at the same university, so they
+                 share one line with a doubled label, the way Thomas's card
+                 writes "MSc · BSc" above. Split them into two <li> entries if
+                 the subjects ever need their own years or institutions. -->
+            <li><span class="k">BSc · BSc</span>Biomedicine and Molecular Bioinformatics, University of Skövde, Sweden</li>
+          </ul>
+          <p class="interests"><span class="k">Interests</span>Immunology and cancer immunotherapies; combining biomedical and bioinformatic approaches to understand immune responses; data-driven analysis of immune profiling and sequencing data to connect molecular mechanisms with clinical and therapeutic outcomes.</p>
+        </div>
         <!-- The open position sits inside .members rather than in a band of its
              own so it takes the same column width as the people beside it and
              reads as the next card in the row, not as an advert bolted on. If a
@@ -150,15 +205,23 @@
       <div class="section-intro reveal">
         <h2>Lab alumni</h2>
       </div>
-      <!-- Initials stand in until there are photographs. The alternative - an
-           <img> with an onerror fallback, as the member cards use - would fetch
-           two files that are not there on every single page load and log two
-           404s for every visitor. To add a portrait, replace the initials with
-           <img src="images/NAME.jpg" alt=""> inside the same .avatar span; the
-           CSS crops and rounds it already. -->
+      <!-- Initials stand in until there is a photograph, as they still do for
+           Antonia. No <img> with an onerror fallback here, the way the member
+           cards do it: that would fetch a file which is not there on every
+           single page load and log a 404 for every visitor. To add a portrait,
+           replace the initials with <img src="images/NAME.jpg" alt=""> inside
+           the same .avatar span, as Lidia's entry now does; the CSS crops and
+           rounds it already.
+
+           Lidia's file is cropped square and saved at 138px, 3x the 46px
+           avatar so it stays sharp on a retina screen. It was cropped here
+           rather than left to object-fit because the source was 336x362 and
+           175 KB - a quarter of a megabyte to draw a 46px circle. Square and
+           downscaled it is 5 KB, and the framing is decided once in the file
+           instead of depending on where the CSS happens to cut. -->
       <ul class="list with-avatars reveal">
         <li>
-          <span class="avatar" aria-hidden="true">LR</span>
+          <span class="avatar" aria-hidden="true"><img src="images/lidia-revuelta-trallero.jpg" alt=""></span>
           <span class="title">Lidia Revuelta Trallero</span>
           <span class="date">Jun&ndash;Aug 2026</span>
           <span class="meta">Visiting undergraduate student &middot; BSc Biotechnology, University of Zaragoza, Spain &middot; Erasmus+ traineeship</span>

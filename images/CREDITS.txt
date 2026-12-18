@@ -62,3 +62,22 @@ Member portraits (thomas-guinebretiere.jpg, jacopo-polvere.jpg, baohui-zhu.jpg)
   Taken from each person's KI profile page. Permission for use here has not
   been confirmed - worth checking with the people pictured, or replacing
   with photographs taken for the lab.
+
+Member portraits (gaia-fortunato.png, julia-hoffmann.webp)
+Alumni portrait (lidia-revuelta-trallero.jpg)
+  Supplied by the lab on 18 December 2026 for use on this page, so these do
+  not carry the open question above - they were given for this purpose rather
+  than taken from a profile page. Supplied in the formats kept here.
+
+  julia-hoffmann.webp  1782x2000, used exactly as supplied. It stayed webp
+    because there is no webp decoder on the machine the site is edited from,
+    so converting it would have meant a lossy round-trip for no gain.
+  gaia-fortunato.png   526x647, used as supplied. Replaced a 236x295 version
+    that had to be upscaled into the card and looked soft. The file has an
+    alpha channel but no transparent pixels; the background is a flat grey,
+    rgb(230,230,230).
+  lidia-revuelta-trallero.jpg  Cropped and resized here: a 285x285 square at
+    (43,23) of the 336x362 original, centred on her face, resized to 138px
+    and saved at JPEG quality 82. The original was 175 KB, which is a lot to
+    draw a 69px circle; cropped and downscaled it is 5 KB. 138px is twice the
+    avatar's 69px, for retina screens - see the note in css/style.css.

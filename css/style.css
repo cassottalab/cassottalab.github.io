@@ -427,12 +427,17 @@ figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .8rem; }
 .list.with-avatars .title,
 .list.with-avatars .meta { grid-column: 2; }
 .list.with-avatars .date { grid-column: 3; }
+/* 69px, half again the 46px this started at: at the smaller size a face in a
+   lab coat was an unreadable smudge. The initials that stand in for a missing
+   photograph grow with it, or "AK" would rattle around inside the larger
+   circle. Portraits are stored at 138px, which is exactly 2x this - check that
+   still holds if the size changes again. */
 .list .avatar {
   grid-row: 1; grid-column: 1; align-self: start;
-  width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  width: 69px; height: 69px; border-radius: 50%; overflow: hidden;
   background: var(--surface-2); border: 1px solid var(--line);
   display: grid; place-items: center;
-  font: 500 .82rem var(--mono); letter-spacing: .04em; color: var(--ink-2);
+  font: 500 1rem var(--mono); letter-spacing: .04em; color: var(--ink-2);
 }
 .list .avatar img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 600px) {
