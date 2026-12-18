@@ -419,11 +419,22 @@ figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .8rem; }
 .list .people strong { color: var(--ink); font-weight: 600; }
 /* Rows with a round portrait slot before the name. The extra column is scoped
    to .with-avatars so the funding and publication lists, which share .list,
-   keep their own two-column layout untouched. The avatar sits in row 1 only and
-   aligns to its top: the cells below it in column 1 stay empty, which puts the
-   portrait at the top-left of the text block without having to span a row count
-   that changes with how long the meta line wraps. */
-.list.with-avatars li { grid-template-columns: auto 1fr auto; column-gap: 16px; }
+   keep their own two-column layout untouched.
+
+   The avatar spans both text rows instead of sitting in row 1 alone, and that
+   is what keeps the name and the line under it together. Confined to row 1 it
+   sets that row's height - 69px against a 22px name - and the meta line is
+   pushed down the difference: measured at a 53px gap, which read as a blank
+   line between them. Spanning two rows lets the name size its own row.
+
+   min-content on row 1 with the slack on row 2 is the other half. A spanning
+   item taller than the rows it covers has its surplus shared between them, so
+   span alone still left 17px; sending that surplus to row 2 brings the gap to
+   12px, which is the 6px row-gap plus a little. */
+.list.with-avatars li {
+  grid-template-columns: auto 1fr auto; column-gap: 16px;
+  grid-template-rows: min-content 1fr;
+}
 .list.with-avatars .title,
 .list.with-avatars .meta { grid-column: 2; }
 .list.with-avatars .date { grid-column: 3; }
@@ -433,7 +444,7 @@ figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .8rem; }
    circle. Portraits are stored at 138px, which is exactly 2x this - check that
    still holds if the size changes again. */
 .list .avatar {
-  grid-row: 1; grid-column: 1; align-self: start;
+  grid-row: 1 / span 2; grid-column: 1; align-self: start;
   width: 69px; height: 69px; border-radius: 50%; overflow: hidden;
   background: var(--surface-2); border: 1px solid var(--line);
   display: grid; place-items: center;
