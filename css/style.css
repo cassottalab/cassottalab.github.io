@@ -556,21 +556,25 @@ address { font-style: normal; }
 
 /* Photographs of the building, two up on wide screens. A fixed aspect keeps
    the pair level even when the source photos are framed differently. */
-.photo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 22px; margin-top: 30px; }
+/* Capped well below the 1072px .wrap on purpose. These are portrait photos,
+   so a full-width row would make each one about 525px wide and therefore 700px
+   tall, and the pair would tower over the section that they illustrate. At this
+   width each is roughly 350 x 465, which reads as an illustration rather than a
+   gallery. */
+.photo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px 22px; margin-top: 30px; max-width: 740px; }
 .photo-row figure { margin: 0; }
 /* height:auto is required, not tidying: the width/height attributes on the
    <img> are presentational hints, so leaving height unset lets the attribute
-   win and the aspect-ratio below is ignored. 3/2 matches the photos as they
-   are, so nothing is cropped today, and a replacement framed differently is
-   still cropped to match rather than throwing the pair out of line. */
+   win and the aspect-ratio below is ignored. 3/4 is the native ratio of both
+   photographs (1000 x 1333), so object-fit crops nothing today; it is declared
+   anyway so that a replacement framed differently is cropped to match rather
+   than throwing the pair out of line. Was 3/2 while the landscape press images
+   were the intended occupants - portrait photos in that frame lost more than
+   half their height, which in an atrium shot is the whole subject. */
 .photo-row img {
-  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
   border: 1px solid var(--line); border-radius: var(--radius);
 }
-.photo-row .placeholder { aspect-ratio: 3 / 2; display: grid; place-items: center; }
-/* Photographer credit: required by the image licence, so it has to be legible,
-   but it should not compete with the caption it follows. */
-.credit { display: block; margin-top: 2px; font-size: .78rem; opacity: .75; }
 
 /* CTA band */
 .cta { background: var(--accent); color: var(--accent-ink); border-radius: calc(var(--radius) * 1.5); padding: 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }

@@ -3,16 +3,30 @@ Photographs used on the site
 
 (Figures cropped from papers are documented separately in figures/CREDITS.txt.)
 
+neo-atrium.jpg
+neo-stairs.jpg
+  SHOWN on contact.html. Antonino Cassotta's own photographs of the Neo
+  atrium, supplied 18 December 2026. No third-party licence applies and no
+  credit line is required, which is why the captions carry none.
+  Originals were 1500x2000; resized here to 1000x1333 and saved at JPEG
+  quality 78, with a gamma of 0.85 applied to lift the interiors, which were
+  a little dark on screen. That raises mean luminance from 119 to about 132
+  (atrium) and 114 to about 126 (stairs), on a 0-255 scale, without pushing
+  the skylights to white: near-white pixels stay under 0.1%. The gamma and
+  the resize are applied in a single draw from the original file, so the
+  published JPEG is encoded once rather than re-encoded from a resized copy.
+  No other editing.
+
 neo-exterior.jpg
 neo-interior.jpg
-  NOT CURRENTLY SHOWN. Held back on 12 December 2026 pending a decision; the
-  <img> tags are commented out in contact.html with placeholders in their place.
+  NO LONGER USED, and no longer intended to be. Held back on 12 December 2026
+  pending a decision on their licence; on 18 December 2026 that question was
+  settled another way, by replacing them with the lab's own photographs above.
   The files are still here but unreferenced, so they would still be published
-  with the site - delete them if the decision is not to use them.
-  Note that the terms below do appear to permit this use: they are press images
-  offered without a login, this is a KI research group page, and only the size
-  was changed. The credit line was the condition, and it was there. Re-read the
-  terms before restoring rather than relying on this summary.
+  with the site. They can be deleted.
+  Kept for now only so the record below is not lost if the decision is
+  revisited. If they are ever restored, re-read the terms first rather than
+  relying on this summary, and restore the credit line with them.
 
   "Neo KI Campus Flemingsberg", photographed 19 April 2018 by Martin Stenmark.
   Downloaded from KI Mediabank as press images (Press Image: Ja), which are
@@ -30,8 +44,7 @@ neo-interior.jpg
       than to adjust size, crop, or colour attributes". Resizing is allowed;
       recolouring or compositing them is not.
     - The creator must be credited "with a by-line or equivalent (caption or
-      separate credit adjacent to the media)". Hence the credit line in each
-      figcaption on contact.html. Do not remove it.
+      separate credit adjacent to the media)". Do not remove it if restored.
     - "A downloaded image is only to be used one time" - if these are reused
       somewhere else, or if the site is substantially relaunched, download
       them again, because the terms attached may have changed.
