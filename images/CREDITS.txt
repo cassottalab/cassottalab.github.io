@@ -19,14 +19,17 @@ neo-stairs.jpg
 
 neo-exterior.jpg
 neo-interior.jpg
-  NO LONGER USED, and no longer intended to be. Held back on 12 December 2026
-  pending a decision on their licence; on 18 December 2026 that question was
-  settled another way, by replacing them with the lab's own photographs above.
-  The files are still here but unreferenced, so they would still be published
-  with the site. They can be deleted.
-  Kept for now only so the record below is not lost if the decision is
-  revisited. If they are ever restored, re-read the terms first rather than
-  relying on this summary, and restore the credit line with them.
+  DELETED from the repository on 18 December 2026, so they are no longer
+  published with the site. Held back on 12 December pending a decision on
+  their licence; that question was settled instead by replacing them with the
+  lab's own photographs above, after which keeping unused press images
+  publicly fetchable had no purpose.
+  The record below is kept because it is the useful part: it says where these
+  came from and on what terms, should a KI press image ever be wanted again.
+  The files themselves remain in git history and can be restored with
+  `git checkout 11acdc3 -- images/neo-exterior.jpg images/neo-interior.jpg`.
+  If they are ever restored, re-read the terms first rather than relying on
+  this summary, and restore the credit line with them.
 
   "Neo KI Campus Flemingsberg", photographed 19 April 2018 by Martin Stenmark.
   Downloaded from KI Mediabank as press images (Press Image: Ja), which are
