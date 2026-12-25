@@ -76,8 +76,8 @@ Alumni portrait (lidia-revuelta-trallero.jpg)
     that had to be upscaled into the card and looked soft. The file has an
     alpha channel but no transparent pixels; the background is a flat grey,
     rgb(230,230,230).
-  lidia-revuelta-trallero.jpg  Cropped and resized here: a 285x285 square at
-    (43,23) of the 336x362 original, centred on her face, resized to 138px
-    and saved at JPEG quality 82. The original was 175 KB, which is a lot to
-    draw a 69px circle; cropped and downscaled it is 5 KB. 138px is twice the
+  lidia-revuelta-trallero.jpg  Replaced on 25 December 2026 with a new photograph,
+    also supplied by the lab. Cropped and resized here: a 640x640 square at
+    (205,305) of the 1008x1496 webp original, centred on her face, resized to
+    138px and saved at JPEG quality 85, which is 7 KB. 138px is twice the
     avatar's 69px, for retina screens - see the note in css/style.css.
