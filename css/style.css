@@ -80,10 +80,10 @@ p { margin: 0 0 1em; }
   letter-spacing: .01em; color: var(--ink-2); white-space: nowrap;
 }
 .brand-sub { display: block; margin-top: 7px; font-size: 1rem; font-style: italic; color: var(--ink-2); letter-spacing: .01em; white-space: nowrap; }
-.nav { display: flex; gap: 4px; }
+.nav { display: flex; gap: 2px; }
 .nav a {
-  text-decoration: none; color: var(--ink-2); font-size: .93rem; font-weight: 500;
-  padding: 8px 12px; border-radius: 999px; white-space: nowrap;
+  text-decoration: none; color: var(--ink-2); font-size: .9rem; font-weight: 500;
+  padding: 8px 9px; border-radius: 999px; white-space: nowrap;
 }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }
 .nav a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
@@ -116,10 +116,13 @@ p { margin: 0 0 1em; }
   font: 500 .99rem var(--sans); line-height: 1;
 }
 .menu-btn:hover { background: var(--surface-2); }
-/* The menu collapses at 1080, not the usual 860: the enlarged lockup takes
-   roughly half the content width, so the seven links run out of room while
-   the screen still looks like a desktop. */
-@media (max-width: 1080px) {
+/* The menu collapses at 1260, not the usual 860: the enlarged lockup takes
+   roughly half the content width, so the eight links run out of room while the
+   screen still looks like a desktop. Below about 1247 the last link leaves the
+   screen and the whole page scrolls sideways, so a ninth link, a longer label
+   or a larger font means measuring this again. The value appears twice more:
+   as min-width 1261 further down, and in the comment beside it. */
+@media (max-width: 1260px) {
   .menu-btn { display: inline-flex; }
   /* The open menu has to scroll on its own. It is absolutely positioned inside
      a sticky header, so it does not move when the page behind it scrolls -
@@ -172,14 +175,14 @@ p { margin: 0 0 1em; }
    from someone who is reading. js/main.js puts .header-shrunk on <html> past
    a scroll threshold; everything below is the animation and the new sizes.
 
-   Desktop only, as asked. Under 1081px the nav is already a menu button and
+   Desktop only, as asked. Under 1261px the nav is already a menu button and
    the bar is 140px or 116px - small enough that shrinking it again would cost
    legibility for very little screen.
 
    The tagline stays. The lockup text is only about 59px tall, so at 104px it
    is the 80px mark that sets the height, not the text; hiding the subtitle
    the way the phone layout does would buy nothing here. */
-@media (min-width: 1081px) {
+@media (min-width: 1261px) {
   :root.header-anim .site-header .wrap { transition: height .28s ease; }
   :root.header-anim .brand-mark { transition: width .28s ease, height .28s ease; }
   :root.header-shrunk .site-header .wrap { height: 104px; }
@@ -471,6 +474,82 @@ details.summary summary::before { content: "+ "; }
 details.summary[open] summary::before { content: "− "; }
 details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; margin: .8rem 0 0; }
 .cite { font-size: .9rem; color: var(--ink-2); }
+
+/* News page: date and label in a fixed column, the item beside it. */
+.news { list-style: none; padding: 0; margin: 0; }
+.news li { display: grid; grid-template-columns: 11rem 1fr; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.news li:first-child { border-top: 1px solid var(--line); }
+.news-year { font-size: 1.6rem; margin: 0 0 18px; }
+.news + .news-year { margin-top: 52px; }
+.news-when { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.news-when time { font: 500 .85rem/1.6 var(--mono); color: var(--accent); }
+.news-when .badge { margin-left: 0; }
+.news-label { font: 600 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.news-body h3 { margin: 0 0 .4rem; }
+.news-body p { color: var(--ink-2); font-size: .96rem; max-width: 46rem; margin: 0 0 .5rem; }
+.news-body img { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 16px 0 4px; }
+/* One person's picture. Kept small and square: the team portraits are only 270
+   to 360px wide, and stretching one across a wide frame would blur it and cut
+   the face. */
+.news-portrait { display: block; width: 150px; aspect-ratio: 1; height: auto; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); }
+.news li.has-portrait { grid-template-columns: 11rem 1fr 150px; }
+.news-body a, .slide-body > a { font-size: .92rem; font-weight: 600; }
+@media (max-width: 600px) {
+  .news li { grid-template-columns: 1fr; }
+  .news li.has-portrait { grid-template-columns: 1fr 96px; column-gap: 18px; }
+  .has-portrait .news-when { grid-column: 1 / -1; }
+  .news li .news-portrait { width: 96px; }
+  .news-when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+}
+
+/* News slideshow on the home page. A strip that scrolls sideways and snaps, one
+   slide to a screenful; js/main.js adds the buttons and the timer. The strip
+   stretches every slide to the tallest one, so the page below never moves when
+   the slide changes. */
+.slides {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: 1.15fr 1fr; }
+/* The photo is taken out of the flow so that it fills its half instead of
+   deciding the height; min-height keeps a wide frame when the text is short. */
+.slide-media { position: relative; min-height: 340px; background: var(--surface-2); display: grid; place-items: center; }
+.slide-media img:not(.news-portrait) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Long selector on purpose: the header shrinks its own .brand-mark on scroll
+   through :root.header-shrunk, which would otherwise shrink this one too. */
+.slideshow .slide .slide-media .brand-mark { width: 200px; height: 200px; }
+.slide-media .news-portrait { width: 240px; }
+.slide-body { padding: 32px; align-self: center; }
+.slide-body .news-when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.slide-body h3 { font-size: 1.45rem; margin: .8rem 0 .6rem; }
+.slide-body p { color: var(--ink-2); font-size: .98rem; margin: 0 0 .8rem; }
+.slide-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; }
+.slide-nav button {
+  min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: 500 .88rem var(--sans);
+}
+.slide-nav button:hover { background: var(--surface-2); }
+.dots { display: flex; }
+/* The dot is drawn inside a larger button, so it is easy to hit with a thumb. */
+.slide-nav .dot { min-width: 0; width: 28px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.slide-nav .dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.slide-nav .dot:hover::before { background: var(--ink-2); }
+.slide-nav .dot[aria-current]::before { background: var(--hot); }
+.slide-nav .slide-pause { min-width: 68px; }
+/* Five dots and three buttons are a little wider than a 320px phone. */
+@media (max-width: 360px) { .slide-nav { gap: 4px; } .slide-nav .dot { width: 23px; } }
+@media (max-width: 760px) {
+  .slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .slide-media { min-height: 0; aspect-ratio: 16 / 9; }
+  /* Out of the flow, so that the 82% is of the 16:9 frame. In the flow the
+     frame grows with the picture and the portrait covers the text below. */
+  .slide-media .news-portrait { position: absolute; inset: 0; margin: auto; width: auto; height: 82%; }
+  .slideshow .slide .slide-media .brand-mark { width: 150px; height: 150px; }
+  .slide-body { padding: 22px 20px 26px; align-self: start; }
+  .slide-body h3 { font-size: 1.25rem; }
+}
 
 /* Publications */
 .pub-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 28px; }

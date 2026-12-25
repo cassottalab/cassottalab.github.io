@@ -2,6 +2,7 @@
 (function () {
   const PAGES = [
     ["index.html", "Home"],
+    ["news.html", "News"],
     ["research.html", "Research"],
     ["funding.html", "Funding"],
     ["publications.html", "Publications"],
@@ -269,6 +270,146 @@
     setup(); pickHandful(); draw();
     if (!reduce) setInterval(pickHandful, 3800);
     let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { setup(); pickHandful(); if (reduce) draw(); }, 200); });
+  }
+
+  // ---- News ----
+  // The items and the rules they follow are described in js/news.js.
+  const newsBox = document.getElementById("news-list");     // news.html
+  const slideBox = document.getElementById("news-slides");  // home page
+  if ((newsBox || slideBox) && window.NEWS) {
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    // Dates are compared as text ("2026-12-18"), in the visitor's own calendar.
+    // Turning them into Date objects would read them as UTC and could shift an
+    // event by a day.
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const now = new Date();
+    const today = iso(now);
+    const yearAgo = iso(new Date(now.getFullYear() - 1, now.getMonth(), now.getDate()));
+    const full = (d) => (d.length === 7 ? d + "-01" : d);
+    const last = (n) => full(n.end || n.date);
+
+    const show = (d) => {
+      const [y, m, day] = d.split("-");
+      return `${day ? +day + " " : ""}${MONTHS[m - 1]} ${y}`;
+    };
+    const when = (n) => (n.end ? `${show(n.date)} \u2013 ${show(n.end)}` : show(n.date));
+
+    const coming = window.NEWS.filter((n) => full(n.date) > today || (n.end && last(n) >= today))
+      .sort((a, b) => full(a.date).localeCompare(full(b.date)));
+    const past = window.NEWS.filter((n) => !coming.includes(n))
+      .sort((a, b) => full(b.date).localeCompare(full(a.date)));
+
+    const whenHTML = (n) => `<div class="news-when">
+          <time datetime="${esc(n.date)}">${esc(when(n))}</time>
+          <span class="news-label">${esc(n.label)}</span>
+          ${coming.includes(n) ? `<span class="badge">Upcoming</span>` : ""}
+        </div>`;
+    const textHTML = (n) => n.text ? `<p>${esc(n.text)}</p>` : "";
+    // Links to other sites open in a new tab; links within this one do not.
+    const linkHTML = (n) => n.link ? `<a href="${esc(n.link)}"${/^https?:/.test(n.link) ? ` target="_blank" rel="noopener"` : ""}>${esc(n.linkText || "Read more")} \u2192</a>` : "";
+
+    const portraitHTML = (n) => n.portrait ? `<img class="news-portrait" src="${esc(n.portrait)}" alt="${esc(n.alt || "")}">` : "";
+
+    if (newsBox) {
+      const item = (n) => `<li${n.portrait ? ` class="has-portrait"` : ""}>
+        ${whenHTML(n)}
+        <div class="news-body">
+          <h3>${esc(n.title)}</h3>
+          ${textHTML(n)}
+          ${linkHTML(n)}
+          ${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.alt || "")}">` : ""}
+        </div>
+        ${portraitHTML(n)}
+      </li>`;
+      const group = (title, items) => items.length
+        ? `<h2 class="news-year">${title}</h2><ul class="news">${items.map(item).join("")}</ul>` : "";
+      const years = [...new Set(past.map((n) => n.date.slice(0, 4)))];
+      newsBox.innerHTML = group("Upcoming", coming)
+        + years.map((y) => group(y, past.filter((n) => n.date.startsWith(y)))).join("")
+        || `<p class="muted">No news yet.</p>`;
+    }
+
+    const latest = [...coming, ...past].filter((n) => n.slideshow !== false).slice(0, 5);
+    if (slideBox && latest.some((n) => last(n) >= yearAgo)) {
+      const many = latest.length > 1;
+      // An item without a picture gets the lab's mark on a plain panel, so every
+      // slide has the same two halves and the text does not jump about.
+      slideBox.innerHTML = `
+        <div class="slides">${latest.map((n, i) => `
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${latest.length}">
+            <div class="slide-media">${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.alt || "")}">` : portraitHTML(n) || LOGO}</div>
+            <div class="slide-body">
+              ${whenHTML(n)}
+              <h3>${esc(n.title)}</h3>
+              ${textHTML(n)}
+              ${linkHTML(n)}
+            </div>
+          </article>`).join("")}
+        </div>
+        ${many ? `<div class="slide-nav">
+          <button type="button" data-go="prev" aria-label="Previous news">\u2190</button>
+          <span class="dots">${latest.map((_, i) => `<button type="button" class="dot" data-slide="${i}" aria-label="Show news ${i + 1}"></button>`).join("")}</span>
+          <button type="button" data-go="next" aria-label="Next news">\u2192</button>
+          <button type="button" class="slide-pause"></button>
+        </div>` : ""}`;
+      document.getElementById("news").hidden = false;
+
+      if (many) {
+        // The slides sit side by side in a strip that scrolls and snaps, so a
+        // finger swipe works without any code here. The buttons only scroll the
+        // same strip, and the dots follow wherever it ends up.
+        const strip = slideBox.querySelector(".slides");
+        const slides = [...strip.children];
+        const dots = [...slideBox.querySelectorAll(".dot")];
+        const pause = slideBox.querySelector(".slide-pause");
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let at = 0, playing = !calm, hover = false;
+
+        const mark = (i) => {
+          at = i;
+          dots.forEach((d, k) => d.toggleAttribute("aria-current", k === i));
+          // Links on the slides out of view must not take keyboard focus.
+          slides.forEach((s, k) => { s.inert = k !== i; });
+        };
+        const go = (i) => {
+          const k = (i + slides.length) % slides.length;
+          strip.scrollTo({ left: k * strip.clientWidth, behavior: calm ? "auto" : "smooth" });
+          mark(k);
+        };
+        // Anything that moves by itself for more than five seconds needs a way
+        // to stop it (WCAG 2.2.2), hence the button. Choosing a slide or
+        // swiping stops it too: the reader has taken over.
+        const setPlaying = (p) => {
+          playing = p;
+          pause.textContent = p ? "Pause" : "Play";
+          pause.setAttribute("aria-label", p ? "Pause the slideshow" : "Play the slideshow");
+        };
+        slideBox.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          if (b === pause) return setPlaying(!playing);
+          setPlaying(false);
+          go(b.dataset.slide ? +b.dataset.slide : at + (b.dataset.go === "next" ? 1 : -1));
+        });
+        strip.addEventListener("touchstart", () => setPlaying(false), { passive: true });
+        let settle;
+        strip.addEventListener("scroll", () => {
+          clearTimeout(settle);
+          settle = setTimeout(() => mark(Math.round(strip.scrollLeft / strip.clientWidth)), 120);
+        });
+        // Turning a phone changes the slide width; stay on the same slide.
+        addEventListener("resize", () => strip.scrollTo({ left: at * strip.clientWidth, behavior: "auto" }));
+        slideBox.addEventListener("mouseenter", () => { hover = true; });
+        slideBox.addEventListener("mouseleave", () => { hover = false; });
+        setInterval(() => {
+          // Hold still while someone is reading, tabbing through, or elsewhere.
+          if (playing && !hover && !document.hidden && !strip.contains(document.activeElement)) go(at + 1);
+        }, 7000);
+        setPlaying(playing);
+        mark(0);
+      }
+    }
   }
 
   // ---- Publications ----

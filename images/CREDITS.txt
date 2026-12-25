@@ -17,6 +17,17 @@ neo-stairs.jpg
   published JPEG is encoded once rather than re-encoded from a resized copy.
   No other editing.
 
+lab-christmas-2026.jpg
+  SHOWN on index.html and news.html. The lab's own photograph, taken from
+  Antonino Cassotta's LinkedIn article of 18 December 2026 at his request, and
+  used exactly as LinkedIn served it (1280x720). Other guests of the restaurant
+  are visible in the background.
+
+lidia-revuelta-trallero-large.jpg
+  SHOWN on news.html. From the same photograph as lidia-revuelta-trallero.jpg
+  (see below), framed a little wider: a 760x760 square at (145,255) of the
+  original, resized to 480px, JPEG quality 82.
+
 neo-exterior.jpg
 neo-interior.jpg
   DELETED from the repository on 18 December 2026, so they are no longer
