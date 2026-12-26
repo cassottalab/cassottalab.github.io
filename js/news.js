@@ -58,6 +58,16 @@ window.NEWS = [
   },
   {
     date: "2026-07-01",
+    label: "People",
+    title: "Baohui Zhu joins the lab as a visiting postdoc",
+    text: "Baohui, a postdoctoral researcher in Petter Brodin's group at Karolinska Institutet, joins us as part of an ongoing research collaboration between our labs.",
+    link: "people.html",
+    linkText: "Meet the team",
+    portrait: "images/baohui-zhu.jpg",
+    alt: "Baohui Zhu"
+  },
+  {
+    date: "2026-07-01",
     label: "Funding",
     title: "Our Swedish Research Council project on myeloma-reactive T cells begins",
     text: "Over six years we will map myeloma-reactive T cells to develop novel adoptive cell therapies for multiple myeloma.",
