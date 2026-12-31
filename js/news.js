@@ -20,7 +20,7 @@
              Web addresses open in a new tab.
      linkText : what the link says; "Read more" when left out (optional)
      photo : a file in images/, such as "images/retreat.jpg" (optional).
-             Landscape works best: the slideshow crops to a wide frame.
+             Landscape works best: the slideshow shows it whole.
      portrait : instead of photo, a picture of one person, such as
              "images/thomas-guinebretiere.jpg". Shown as a small square, the
              way the People page does it, so a modest file still looks sharp.

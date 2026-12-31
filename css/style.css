@@ -522,10 +522,12 @@ h3 .news-link:hover { text-decoration: underline; text-decoration-color: var(--h
 }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: 1.15fr 1fr; }
-/* The photo is taken out of the flow so that it fills its half instead of
-   deciding the height; min-height keeps a wide frame when the text is short. */
+/* The photo is taken out of the flow so that the text decides the height;
+   min-height keeps a wide frame when the text is short. "contain" shows the
+   whole photo, with the panel color above and below: "cover" cut the faces at
+   the edges of a group photo in half. */
 .slide-media { position: relative; min-height: 340px; background: var(--surface-2); display: grid; place-items: center; }
-.slide-media > img:not(.news-portrait) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide-media > img:not(.news-portrait) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* Long selector on purpose: the header shrinks its own .brand-mark on scroll
    through :root.header-shrunk, which would otherwise shrink this one too. */
 .slideshow .slide .slide-media .brand-mark { width: 200px; height: 200px; }
