@@ -314,11 +314,14 @@
     const peopleHTML = (n) => n.people ? `<div class="news-people">${n.people.map((p) =>
       `<figure><img src="${esc(p.portrait)}" alt=""><figcaption>${esc(p.name)}</figcaption></figure>`).join("")}</div>` : "";
 
+    // An item with an id has an address of its own, and its title links there.
+    const titleHTML = (n) => n.id ? `<a class="news-link" href="news.html#${esc(n.id)}">${esc(n.title)}</a>` : esc(n.title);
+
     if (newsBox) {
-      const item = (n) => `<li${n.portrait ? ` class="has-portrait"` : ""}>
+      const item = (n) => `<li${n.id ? ` id="${esc(n.id)}"` : ""}${n.portrait ? ` class="has-portrait"` : ""}>
         ${whenHTML(n)}
         <div class="news-body">
-          <h3>${esc(n.title)}</h3>
+          <h3>${titleHTML(n)}</h3>
           ${peopleHTML(n)}
           ${textHTML(n.text)}
           ${linkHTML(n)}
@@ -332,6 +335,14 @@
       newsBox.innerHTML = group("Upcoming", coming)
         + years.map((y) => group(y, past.filter((n) => n.date.startsWith(y)))).join("")
         || `<p class="muted">No news yet.</p>`;
+      // The items did not exist when the browser looked for the #name in the
+      // address, so go there now, and once more when the pictures have loaded.
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target && newsBox.contains(target)) {
+        const jump = () => target.scrollIntoView({ behavior: "instant" });
+        jump();
+        addEventListener("load", jump, { once: true });
+      }
     }
 
     const latest = [...coming, ...past].filter((n) => n.slideshow !== false).slice(0, 5);
@@ -345,7 +356,7 @@
             <div class="slide-media">${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.alt || "")}">` : peopleHTML(n) || portraitHTML(n) || LOGO}</div>
             <div class="slide-body">
               ${whenHTML(n)}
-              <h3>${esc(n.title)}</h3>
+              <h3>${titleHTML(n)}</h3>
               ${textHTML(n.short || n.text)}
               ${linkHTML(n)}
             </div>

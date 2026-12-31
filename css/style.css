@@ -164,9 +164,9 @@ p { margin: 0 0 1em; }
 /* Anchored sections have to clear the sticky header, which is 160px tall and
    steps down with it on narrow screens - without this the heading you jump to
    sits behind the bar. Keep these in step with .site-header .wrap's height. */
-:is(section, header)[id] { scroll-margin-top: 178px; }
-@media (max-width: 720px) { :is(section, header)[id] { scroll-margin-top: 156px; } }
-@media (max-width: 360px) { :is(section, header)[id] { scroll-margin-top: 132px; } }
+:is(section, header, .news li)[id] { scroll-margin-top: 178px; }
+@media (max-width: 720px) { :is(section, header, .news li)[id] { scroll-margin-top: 156px; } }
+@media (max-width: 360px) { :is(section, header, .news li)[id] { scroll-margin-top: 132px; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* ---------- Header shrinking on scroll ---------- */
@@ -190,7 +190,7 @@ p { margin: 0 0 1em; }
   /* The jump target has to clear the bar at whatever height it is now, or an
      anchor followed while scrolled lands 56px lower than it should. 104 + 18,
      matching the 160 + 18 above. */
-  :root.header-shrunk :is(section, header)[id] { scroll-margin-top: 122px; }
+  :root.header-shrunk :is(section, header, .news li)[id] { scroll-margin-top: 122px; }
 }
 /* Someone who has asked for less motion gets the smaller header, just without
    watching it happen. */
@@ -493,13 +493,16 @@ details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; ma
    the face. */
 .news-portrait { display: block; width: 150px; aspect-ratio: 1; height: auto; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); }
 .news li.has-portrait { grid-template-columns: 11rem 1fr 150px; }
+/* A title that links to the item's own address, for copying and sharing. */
+h3 .news-link { font: inherit; color: inherit; text-decoration: none; }
+h3 .news-link:hover { text-decoration: underline; text-decoration-color: var(--hot); text-underline-offset: .15em; }
 /* Two people announced together, each with their name below. */
 .news-people { display: flex; gap: 18px; }
 .news-people figure { margin: 0; flex: 0 1 200px; min-width: 0; }
 .news-people figure img { position: static; display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 1; object-fit: cover; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); }
 .news-people figcaption { font-size: .88rem; font-weight: 600; margin-top: 8px; text-align: center; }
 .news-body .news-people { margin: 14px 0 18px; }
-.news-body a, .slide-body > a { font-size: .92rem; font-weight: 600; }
+.news-body > a, .slide-body > a { font-size: .92rem; font-weight: 600; }
 @media (max-width: 600px) {
   .news li { grid-template-columns: 1fr; }
   .news li.has-portrait { grid-template-columns: 1fr 96px; column-gap: 18px; }

@@ -6,6 +6,10 @@
 
    Fields
      date  : "2026-12-18", or "2026-12" when only the month matters
+     id    : a short name that gives the item its own address, for sharing:
+             "welcome_gaia_and_julia" makes news.html#welcome_gaia_and_julia.
+             The title then links there.
+             No spaces; do not change it once the link is shared (optional)
      end   : last day of an event that runs over several days (optional)
      label : "Paper", "People", "Event", "Funding" or "Message"
      title : the headline
@@ -36,6 +40,7 @@
        advertises stale news. news.html keeps everything. */
 window.NEWS = [
   {
+    id: "welcome_gaia_and_julia",
     date: "2027-01",
     label: "People",
     title: "Welcome to Gaia Fortunato and Julia Hoffmann!",
