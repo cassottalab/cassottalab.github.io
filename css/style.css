@@ -493,6 +493,12 @@ details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; ma
    the face. */
 .news-portrait { display: block; width: 150px; aspect-ratio: 1; height: auto; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); }
 .news li.has-portrait { grid-template-columns: 11rem 1fr 150px; }
+/* Two people announced together, each with their name below. */
+.news-people { display: flex; gap: 18px; }
+.news-people figure { margin: 0; flex: 0 1 200px; min-width: 0; }
+.news-people figure img { position: static; display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 1; object-fit: cover; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.news-people figcaption { font-size: .88rem; font-weight: 600; margin-top: 8px; text-align: center; }
+.news-body .news-people { margin: 14px 0 18px; }
 .news-body a, .slide-body > a { font-size: .92rem; font-weight: 600; }
 @media (max-width: 600px) {
   .news li { grid-template-columns: 1fr; }
@@ -516,11 +522,13 @@ details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; ma
 /* The photo is taken out of the flow so that it fills its half instead of
    deciding the height; min-height keeps a wide frame when the text is short. */
 .slide-media { position: relative; min-height: 340px; background: var(--surface-2); display: grid; place-items: center; }
-.slide-media img:not(.news-portrait) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slide-media > img:not(.news-portrait) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Long selector on purpose: the header shrinks its own .brand-mark on scroll
    through :root.header-shrunk, which would otherwise shrink this one too. */
 .slideshow .slide .slide-media .brand-mark { width: 200px; height: 200px; }
 .slide-media .news-portrait { width: 240px; }
+.slide-media .news-people { width: 100%; padding: 24px; justify-content: center; }
+.slide-media .news-people figure { flex-basis: 230px; }
 .slide-body { padding: 32px; align-self: center; }
 .slide-body .news-when { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .slide-body h3 { font-size: 1.45rem; margin: .8rem 0 .6rem; }
@@ -546,6 +554,8 @@ details.summary p { font-size: .95rem; color: var(--ink-2); max-width: 52rem; ma
   /* Out of the flow, so that the 82% is of the 16:9 frame. In the flow the
      frame grows with the picture and the portrait covers the text below. */
   .slide-media .news-portrait { position: absolute; inset: 0; margin: auto; width: auto; height: 82%; }
+  .slide-media .news-people { padding: 14px; }
+  .slide-media .news-people figure { flex-basis: 34%; }
   .slideshow .slide .slide-media .brand-mark { width: 150px; height: 150px; }
   .slide-body { padding: 22px 20px 26px; align-self: start; }
   .slide-body h3 { font-size: 1.25rem; }

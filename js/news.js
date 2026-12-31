@@ -9,7 +9,9 @@
      end   : last day of an event that runs over several days (optional)
      label : "Paper", "People", "Event", "Funding" or "Message"
      title : the headline
-     text  : one to three sentences (optional)
+     text  : one to three sentences (optional). For several paragraphs, write a
+             list: ["First paragraph.", "Second paragraph."]
+     short : a shorter text for the slideshow, when text is long (optional)
      link  : a web address, or a page of this site such as "people.html" (optional).
              Web addresses open in a new tab.
      linkText : what the link says; "Read more" when left out (optional)
@@ -18,18 +20,38 @@
      portrait : instead of photo, a picture of one person, such as
              "images/thomas-guinebretiere.jpg". Shown as a small square, the
              way the People page does it, so a modest file still looks sharp.
+     people : instead of photo or portrait, two people side by side with their
+             names below: [{ name: "...", portrait: "images/..." }, { ... }]
      slideshow : false keeps an item off the home page; it still appears on
              news.html (optional)
      alt   : what the picture shows, for people who cannot see it
 
    What the pages do by themselves
-     - Anything dated in the future is marked "Upcoming" and comes first, the
+     - An "Event" dated in the future is marked "Upcoming" and comes first, the
        soonest first. It joins the ordinary news once its day has passed. An
        item with only a month counts as past from the start of that month.
+       Items with any other label are never marked "Upcoming".
      - The slideshow disappears from the home page when nothing is upcoming and
        the newest item is more than a year old, so the home page never
        advertises stale news. news.html keeps everything. */
 window.NEWS = [
+  {
+    date: "2027-01",
+    label: "People",
+    title: "Welcome to Gaia Fortunato and Julia Hoffmann!",
+    text: [
+      "We start 2027 with two new lab members, and we are delighted to welcome Gaia Fortunato and Julia Hoffmann to the lab.",
+      "Gaia Fortunato joins us for a research internship, supported by fellowships from Erasmus+ and the C.M. Lerici Foundation. Gaia comes from Sapienza University of Rome and the Istituto Superiore di Sanità, and her research project aims to develop novel ways of engineering human T cells.",
+      "Julia Hoffmann joins us as a bachelor student in Molecular Bioinformatics and Biomedicine from the University of Skövde, Sweden, and her thesis projects focus on dissecting human immune repertoires and functionally validating antigen-specific T cells."
+    ],
+    short: "Gaia joins us from Sapienza University of Rome for a research internship, supported by fellowships from Erasmus+ and the C.M. Lerici Foundation, to develop novel ways of engineering human T cells. Julia joins us as a bachelor student from the University of Skövde for her thesis projects aimed at dissecting human immune repertoires and validating antigen-specific T cells.",
+    link: "people.html",
+    linkText: "Meet the team",
+    people: [
+      { name: "Gaia Fortunato", portrait: "images/gaia-fortunato-headshot.jpg" },
+      { name: "Julia Hoffmann", portrait: "images/julia-hoffmann-headshot.jpg" }
+    ]
+  },
   {
     date: "2026-12-18",
     label: "Message",

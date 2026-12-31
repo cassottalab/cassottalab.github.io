@@ -28,6 +28,13 @@ lidia-revuelta-trallero-large.jpg
   (see below), framed a little wider: a 760x760 square at (145,255) of the
   original, resized to 480px, JPEG quality 82.
 
+gaia-fortunato-headshot.jpg, julia-hoffmann-headshot.jpg
+  SHOWN on news.html and in the home page slideshow. Head-and-shoulders crops
+  of the member portraits (see below), framed so that both faces are about the
+  same size: a 290x290 square at (115,80) of gaia-fortunato.png and a
+  1530x1530 square at (170,0) of julia-hoffmann.webp, both resized to 480px,
+  JPEG quality 86.
+
 neo-exterior.jpg
 neo-interior.jpg
   DELETED from the repository on 18 December 2026, so they are no longer

@@ -295,7 +295,7 @@
     };
     const when = (n) => (n.end ? `${show(n.date)} \u2013 ${show(n.end)}` : show(n.date));
 
-    const coming = window.NEWS.filter((n) => full(n.date) > today || (n.end && last(n) >= today))
+    const coming = window.NEWS.filter((n) => n.label === "Event" && (full(n.date) > today || (n.end && last(n) >= today)))
       .sort((a, b) => full(a.date).localeCompare(full(b.date)));
     const past = window.NEWS.filter((n) => !coming.includes(n))
       .sort((a, b) => full(b.date).localeCompare(full(a.date)));
@@ -305,18 +305,22 @@
           <span class="news-label">${esc(n.label)}</span>
           ${coming.includes(n) ? `<span class="badge">Upcoming</span>` : ""}
         </div>`;
-    const textHTML = (n) => n.text ? `<p>${esc(n.text)}</p>` : "";
+    const textHTML = (t) => [].concat(t || []).map((p) => `<p>${esc(p)}</p>`).join("");
     // Links to other sites open in a new tab; links within this one do not.
     const linkHTML = (n) => n.link ? `<a href="${esc(n.link)}"${/^https?:/.test(n.link) ? ` target="_blank" rel="noopener"` : ""}>${esc(n.linkText || "Read more")} \u2192</a>` : "";
 
     const portraitHTML = (n) => n.portrait ? `<img class="news-portrait" src="${esc(n.portrait)}" alt="${esc(n.alt || "")}">` : "";
+    // The name is written under each picture, so the picture itself needs no alt.
+    const peopleHTML = (n) => n.people ? `<div class="news-people">${n.people.map((p) =>
+      `<figure><img src="${esc(p.portrait)}" alt=""><figcaption>${esc(p.name)}</figcaption></figure>`).join("")}</div>` : "";
 
     if (newsBox) {
       const item = (n) => `<li${n.portrait ? ` class="has-portrait"` : ""}>
         ${whenHTML(n)}
         <div class="news-body">
           <h3>${esc(n.title)}</h3>
-          ${textHTML(n)}
+          ${peopleHTML(n)}
+          ${textHTML(n.text)}
           ${linkHTML(n)}
           ${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.alt || "")}">` : ""}
         </div>
@@ -338,11 +342,11 @@
       slideBox.innerHTML = `
         <div class="slides">${latest.map((n, i) => `
           <article class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${latest.length}">
-            <div class="slide-media">${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.alt || "")}">` : portraitHTML(n) || LOGO}</div>
+            <div class="slide-media">${n.photo ? `<img src="${esc(n.photo)}" alt="${esc(n.alt || "")}">` : peopleHTML(n) || portraitHTML(n) || LOGO}</div>
             <div class="slide-body">
               ${whenHTML(n)}
               <h3>${esc(n.title)}</h3>
-              ${textHTML(n)}
+              ${textHTML(n.short || n.text)}
               ${linkHTML(n)}
             </div>
           </article>`).join("")}
